@@ -1,0 +1,95 @@
+@import "tailwindcss";
+@import "./animations.css";
+
+:root {
+  --tvk-red: #D71920;
+  --tvk-deep-red: #8B0000;
+  --tvk-yellow: #FFD600;
+  --tvk-gold: #D49B00;
+  --tvk-white: #FFFFFF;
+  --tvk-ivory: #FFFDF8;
+  --tvk-ink: #1A0808;
+}
+
+@layer base {
+  html {
+    background-color: var(--tvk-white);
+    color: var(--tvk-ink);
+    font-family: 'Inter', 'Poppins', 'Noto Sans Tamil', sans-serif;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--tvk-white);
+    color: var(--tvk-ink);
+    overflow-x: hidden;
+    margin: 0;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--tvk-red);
+    outline-offset: 3px;
+  }
+}
+
+.font-tamil {
+  font-family: 'Noto Sans Tamil', 'Hind Madurai', sans-serif;
+}
+
+.font-display {
+  font-family: 'Montserrat', 'Poppins', 'Noto Sans Tamil', sans-serif;
+}
+
+.font-body {
+  font-family: 'Inter', 'Poppins', 'Noto Sans Tamil', sans-serif;
+}
+
+/* Brand Gradients (White, Red, Gold) */
+.bg-tvk-red-gradient {
+  background: linear-gradient(135deg, #D71920 0%, #A80D14 50%, #8B0000 100%);
+}
+
+.bg-tvk-yellow-gradient {
+  background: linear-gradient(135deg, #FFF000 0%, #FFD600 50%, #FFB800 100%);
+}
+
+.text-tvk-yellow-gradient {
+  background: linear-gradient(180deg, #FFE64D 0%, #FFD600 55%, #D49B00 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-tvk-red-gradient {
+  background: linear-gradient(135deg, #D71920 0%, #8B0000 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle paper grain overlay */
+.poster-grain {
+  background-image: radial-gradient(rgba(139, 0, 0, 0.03) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFFDF8;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D71920;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8B0000;
+}
+
+/* Keep native mouse cursor always visible */
