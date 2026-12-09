@@ -13,6 +13,7 @@ import Gallery from './components/Gallery';
 import FinalPoster from './components/FinalPoster';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
+import SeoHead from './components/SeoHead';
 
 /**
  * TVK Cinematic Digital Poster Website (Laravel 13 + React, White, Red & Gold Theme).
@@ -70,6 +71,7 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen bg-[#FFFFFF] text-[#1A0808] poster-grain">
+      <SeoHead activePage={activePage} />
       <Preloader />
       <Header activePage={activePage} onNavigate={setActivePage} />
       <main>
