@@ -1,122 +1,98 @@
-import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Flag } from 'lucide-react';
 import { BRAND } from '../data/posterContent';
 import { useLanguage } from '../context/LanguageContext';
-import MaskedHeading from './MaskedHeading';
+import Reveal from './Reveal';
 
-gsap.registerPlugin(ScrollTrigger);
-
-/**
- * Sections 3 & 4: Main Visual Showcase (TVK Flag)
- * Pure White background with Crimson Red & Royal Gold borders.
- */
 export default function FlagShowcase() {
-  const sectionRef = useRef(null);
-  const flagFrameRef = useRef(null);
   const { isTamil } = useLanguage();
 
-  useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
-
-    const ctx = gsap.context(() => {
-      gsap.from(flagFrameRef.current, {
-        y: 45,
-        opacity: 0,
-        duration: 1,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 75%',
-          once: true,
-        },
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
+  const symbols = [
+    {
+      label: isTamil ? 'செந்நிறம்' : 'Crimson Red',
+      swatch: 'bg-[#C8102E]',
+      text: isTamil
+        ? 'மக்கள் நலனுக்கான உறுதி, துணிவு மற்றும் சமூக நீதிக்கான போராட்டத்தைக் குறிக்கிறது.'
+        : 'Stands for courage, resolve, and a firm stand for social justice.',
+    },
+    {
+      label: isTamil ? 'மஞ்சள் நிறம்' : 'Golden Yellow',
+      swatch: 'bg-[#FACC15]',
+      text: isTamil
+        ? 'தமிழர் பண்பாடு, ஒற்றுமை, நம்பிக்கை மற்றும் வளமான எதிர்காலத்தை உணர்த்துகிறது.'
+        : 'Represents Tamil cultural heritage, optimism, and shared prosperity.',
+    },
+    {
+      label: isTamil ? 'வாகை மலர் & இரு யானைகள்' : 'Vaagai Flower & Twin Elephants',
+      swatch: 'bg-neutral-900',
+      text: isTamil
+        ? 'சங்க இலக்கிய வெற்றியின் சின்னமான வாகை மலரும், மக்களைக் காக்கும் வலிமையின் அடையாளமான இரு போர் யானைகளும்.'
+        : 'The classical Tamil Vaagai flower of righteous victory flanked by twin elephants symbolizing strength and protection.',
+    },
+  ];
 
   return (
     <section
       id="flag-showcase"
-      ref={sectionRef}
-      className="relative overflow-hidden border-y-2 border-[#FFD600] bg-white py-24 sm:py-32"
+      className="border-t border-neutral-200 bg-white py-14 sm:py-20"
     >
-      {/* Subtle Tamil Nadu Architectural Watermark */}
-      <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 opacity-[0.07]"
-        aria-hidden="true"
-      >
-        <svg
-          viewBox="0 0 1440 320"
-          className="h-auto w-full text-[#D71920]"
-          preserveAspectRatio="none"
-        >
-          <path
-            fill="currentColor"
-            d="M0,320 L0,260 L90,260 L90,220 L115,175 L140,220 L140,260 L280,260 L280,210 L300,150 L320,120 L340,150 L360,210 L360,260 L540,260 L540,235 L680,235 L695,180 L710,125 L720,90 L730,125 L745,180 L760,235 L920,235 L920,260 L1080,260 L1080,205 L1100,155 L1120,205 L1120,260 L1290,260 L1290,220 L1320,185 L1350,220 L1350,260 L1440,260 L1440,320 Z"
-          />
-        </svg>
-      </div>
-
-      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-12 text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border-2 border-[#D71920]/40 bg-white px-4 py-1.5 font-display text-[11px] font-extrabold uppercase tracking-[0.26em] text-[#D71920]">
-            <Flag className="h-3.5 w-3.5" />
-            <span>{isTamil ? 'முதன்மைக் காட்சி' : 'MAIN VISUAL SHOWCASE'}</span>
-          </span>
-          <div className="mt-4">
-            <MaskedHeading
-              text={isTamil ? 'தமிழக வெற்றிக் கழகம்' : 'TAMILAGA VETTRI KAZHAGAM'}
-              tag="h2"
-              src={BRAND.officialFlagUrl}
-              fillScale={1.25}
-              parallax={26}
-              brightness={1.15}
-              saturation={1.3}
-              reveal="scale"
-              trigger="view"
-              outline
-              outlineColor="#D71920"
-              outlineWidth={1.4}
-              weight={900}
-              textScale={0.055}
-              className="font-display uppercase"
-            />
-          </div>
-          <p className="font-tamil mx-auto mt-3 max-w-2xl text-base font-medium text-[#4A1C1C] sm:text-lg">
-            தமிழ்நாட்டின் பண்பாட்டையும் மக்கள் ஒற்றுமையையும் பிரதிபலிக்கும் வண்ணக் காட்சி
-          </p>
-        </div>
-
-        {/* White Card with Red & Gold Double Border */}
-        <div ref={flagFrameRef} className="mx-auto max-w-4xl">
-          <div className="relative rounded-3xl border-4 border-[#D71920] bg-white p-2 shadow-[0_24px_60px_rgba(215,25,32,0.12)] sm:p-3">
-            <div className="rounded-2xl border-2 border-[#FFD600] bg-white p-2 sm:p-3">
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-white">
-                <img
-                  src={BRAND.officialFlagUrl}
-                  alt="Tamilaga Vettri Kazhagam Flag Showcase"
-                  className="h-full w-full object-cover object-center"
-                />
-                <div
-                  className="animate-flag-shimmer pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/20 to-transparent"
-                  aria-hidden="true"
-                />
+      <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10 xl:px-12">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+          {/* Full Uncropped Flag Poster in Creative Offset Gallery Frame */}
+          <Reveal variant="left" className="lg:col-span-5">
+            <div className="group relative mx-auto max-w-md">
+              <div
+                className="pointer-events-none absolute inset-0 translate-x-3 translate-y-3 rounded-2xl border-2 border-[#FACC15] transition-transform duration-300 group-hover:translate-x-4 group-hover:translate-y-4"
+                aria-hidden="true"
+              />
+              <div className="relative overflow-hidden rounded-2xl border border-neutral-200 bg-white p-2.5 shadow-md shadow-neutral-900/5">
+                <div className="overflow-hidden rounded-xl border-l-4 border-[#C8102E]">
+                  <img
+                    src={BRAND.officialFlagUrl}
+                    alt="Tamilaga Vettri Kazhagam Flag"
+                    loading="lazy"
+                    className="block h-auto w-full transition-transform duration-300 group-hover:scale-[1.02]"
+                  />
+                </div>
               </div>
+            </div>
+          </Reveal>
 
-              <div className="mt-4 flex flex-col items-center justify-between gap-2 px-2 text-center sm:flex-row sm:text-left">
-                <p className="font-display text-xs font-extrabold uppercase tracking-[0.14em] text-[#8B0000]">
-                  {isTamil
-                    ? 'தமிழக வெற்றிக் கழகம் — கொடி மற்றும் மக்கள் இயக்கம்'
-                    : 'TAMILAGA VETTRI KAZHAGAM — FLAG & MOVEMENT'}
-                </p>
-                <span className="font-display text-[11px] font-black uppercase tracking-[0.2em] text-[#B8860B]">
-                  #FFFFFF • #D71920 • #FFD600
-                </span>
-              </div>
+          {/* Real Human Flag Symbolism Explanation */}
+          <div className="lg:col-span-7">
+            <Reveal variant="up">
+              <p className="font-tamil text-xs font-bold uppercase tracking-wider text-[#C8102E]">
+                {isTamil ? 'கழகக் கொடி' : 'The Party Flag'}
+              </p>
+              <h2 className="font-tamil mt-2 text-2xl font-extrabold tracking-tight text-neutral-900 sm:text-4xl">
+                {isTamil
+                  ? 'வாகை மலரும் இரு யானைகளும்'
+                  : 'Symbol of Strength, Heritage & Victory'}
+              </h2>
+              <p className="font-tamil mt-4 text-base leading-relaxed text-neutral-700">
+                {isTamil
+                  ? '2024 ஆகஸ்ட் மாதம் பனையூரில் அறிமுகப்படுத்தப்பட்ட தமிழக வெற்றிக் கழகக் கொடி, தமிழ் மரபையும் மக்களின் ஒற்றுமையையும் பிரதிபலிக்கிறது.'
+                  : 'Unveiled in August 2024, the Tamilaga Vettri Kazhagam flag brings together Sangam Tamil heritage and a pledge to stand firmly for the people.'}
+              </p>
+            </Reveal>
+
+            <div className="mt-6 space-y-4">
+              {symbols.map((item, idx) => (
+                <Reveal key={item.label} variant="up" delay={idx * 90}>
+                  <div className="flex items-start gap-3.5 rounded-xl border border-neutral-200 bg-white p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C8102E] hover:shadow-sm">
+                    <span
+                      className={`mt-1 h-3.5 w-3.5 shrink-0 rounded-full ${item.swatch}`}
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <h3 className="font-tamil text-sm font-bold text-neutral-900">
+                        {item.label}
+                      </h3>
+                      <p className="font-tamil mt-1 text-sm leading-relaxed text-neutral-600">
+                        {item.text}
+                      </p>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
             </div>
           </div>
         </div>

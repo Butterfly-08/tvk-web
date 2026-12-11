@@ -17,8 +17,6 @@ export default defineConfig({
       output: {
         manualChunks: {
           vendor: ['react', 'react-dom'],
-          motion: ['framer-motion', 'gsap'],
-          three: ['three'],
         },
       },
     },

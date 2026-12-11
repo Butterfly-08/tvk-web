@@ -1,73 +1,125 @@
-import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Quote } from 'lucide-react';
-import { QUOTE_CONTENT } from '../data/posterContent';
-import AnimatedContent from './AnimatedContent';
+import { BRAND, QUOTE_CONTENT } from '../data/posterContent';
+import { useLanguage } from '../context/LanguageContext';
+import Reveal from './Reveal';
 
-gsap.registerPlugin(ScrollTrigger);
-
-/**
- * Section 6: Cinematic Quote Section
- * Pure White background with Crimson Red & Royal Gold framed quote card.
- */
 export default function QuoteSection() {
-  const sectionRef = useRef(null);
+  const { isTamil } = useLanguage();
 
-  useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
-
-    const ctx = gsap.context(() => {
-      gsap.from('.quote-reveal', {
-        y: 32,
-        opacity: 0,
-        duration: 0.9,
-        stagger: 0.16,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 75%',
-          once: true,
-        },
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
+  const pillars = isTamil
+    ? ['சமத்துவம்', 'ஒற்றுமை', 'முன்னேற்றம்']
+    : ['Equality', 'Unity', 'Progress'];
 
   return (
     <section
       id="quote"
-      ref={sectionRef}
-      className="relative overflow-hidden bg-white py-20 sm:py-28"
+      className="border-t border-neutral-200 bg-white py-14 sm:py-20"
     >
-      <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        <AnimatedContent distance={60} scale={0.96} duration={0.85} blur={4} threshold={0.15}>
-          <div className="rounded-3xl border-4 border-[#D71920] bg-white p-2 shadow-[0_24px_60px_rgba(215,25,32,0.12)]">
-          <div className="rounded-2xl border-2 border-[#FFD600] bg-white px-6 py-14 text-center sm:px-12 sm:py-20">
-            <div className="quote-reveal mx-auto mb-6 flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#FFD600] bg-tvk-red-gradient text-[#FFD600]">
-              <Quote className="h-5 w-5" />
+      <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10 xl:px-12">
+        <Reveal variant="scale" className="mx-auto max-w-5xl">
+          <div className="group relative">
+            {/* Crisp Offset Golden Accent Frame Behind Card (Zero Muddy Blur) */}
+            <div
+              className="pointer-events-none absolute inset-0 translate-x-2.5 translate-y-2.5 rounded-3xl border-2 border-[#FACC15] transition-transform duration-300 group-hover:translate-x-3.5 group-hover:translate-y-3.5"
+              aria-hidden="true"
+            />
+
+            {/* Main Pure-White Editorial Highlight Card */}
+            <div className="relative overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-lg shadow-neutral-900/5">
+              {/* Top TVK Flag Accent Bar */}
+              <div className="h-1.5 w-full tvk-flag-bar" aria-hidden="true" />
+
+              {/* Decorative Editorial Opening & Closing Quote Glyphs */}
+              <svg
+                viewBox="0 0 80 64"
+                className="pointer-events-none absolute left-5 top-6 h-12 w-14 text-[#FACC15]/45 sm:left-8 sm:top-8 sm:h-16 sm:w-20"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M18.5 64C7.5 64 0 55.8 0 43.2 0 25.5 13.5 9.8 31.8 0l5.4 8.8C25.4 15.6 18.8 24.4 17.5 34.4c1.4-.4 3-.6 4.6-.6 8.5 0 15.2 6.5 15.2 15C37.3 57.5 29.5 64 18.5 64zm42.7 0c-11 0-18.5-8.2-18.5-20.8C42.7 25.5 56.2 9.8 74.5 0l5.4 8.8C68.1 15.6 61.5 24.4 60.2 34.4c1.4-.4 3-.6 4.6-.6 8.5 0 15.2 6.5 15.2 15C80 57.5 72.2 64 61.2 64z" />
+              </svg>
+
+              <svg
+                viewBox="0 0 80 64"
+                className="pointer-events-none absolute bottom-6 right-5 h-12 w-14 rotate-180 text-[#C8102E]/15 sm:bottom-8 sm:right-8 sm:h-16 sm:w-20"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M18.5 64C7.5 64 0 55.8 0 43.2 0 25.5 13.5 9.8 31.8 0l5.4 8.8C25.4 15.6 18.8 24.4 17.5 34.4c1.4-.4 3-.6 4.6-.6 8.5 0 15.2 6.5 15.2 15C37.3 57.5 29.5 64 18.5 64zm42.7 0c-11 0-18.5-8.2-18.5-20.8C42.7 25.5 56.2 9.8 74.5 0l5.4 8.8C68.1 15.6 61.5 24.4 60.2 34.4c1.4-.4 3-.6 4.6-.6 8.5 0 15.2 6.5 15.2 15C80 57.5 72.2 64 61.2 64z" />
+              </svg>
+
+              <div className="relative z-10 px-6 py-12 text-center sm:px-14 sm:py-16">
+                {/* Core Principle Pill Badge */}
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#C8102E]/25 bg-white px-4 py-1.5 shadow-sm">
+                  <span className="h-2 w-2 rounded-full bg-[#C8102E]" aria-hidden="true" />
+                  <span className="font-tamil text-xs font-extrabold uppercase tracking-[0.2em] text-[#C8102E]">
+                    {isTamil ? QUOTE_CONTENT.labelTa : QUOTE_CONTENT.labelEn}
+                  </span>
+                  <span className="h-2 w-2 rounded-full bg-[#FACC15]" aria-hidden="true" />
+                </div>
+
+                {/* Highlighted Bilingual Statement */}
+                <blockquote className="font-tamil mx-auto mt-7 max-w-4xl text-2xl font-black leading-[1.45] tracking-tight text-neutral-900 sm:text-4xl sm:leading-[1.4]">
+                  {isTamil ? (
+                    <>
+                      “
+                      <span className="inline-block rounded-lg bg-[#FACC15] px-3 py-0.5 text-neutral-900">
+                        பிறப்பொக்கும் எல்லா உயிர்க்கும்
+                      </span>{' '}
+                      — ஒற்றுமையும் உழைப்பும் இணையும் போது,{' '}
+                      <span className="text-[#C8102E] underline decoration-[#FACC15] decoration-4 underline-offset-4">
+                        தமிழ்நாட்டில் புதிய விடியல் பிறக்கும்
+                      </span>
+                      .”
+                    </>
+                  ) : (
+                    <>
+                      “
+                      <span className="inline-block rounded-lg bg-[#FACC15] px-3 py-0.5 text-neutral-900">
+                        All lives are equal by birth
+                      </span>{' '}
+                      — when unity and honest effort come together,{' '}
+                      <span className="text-[#C8102E] underline decoration-[#FACC15] decoration-4 underline-offset-4">
+                        a new dawn rises for Tamil Nadu
+                      </span>
+                      .”
+                    </>
+                  )}
+                </blockquote>
+
+                {/* Attribution Divider with TVK Logo & Values */}
+                <div className="mt-9 flex flex-col items-center gap-4">
+                  <div className="flex w-full max-w-md items-center gap-4">
+                    <span className="h-px flex-1 bg-neutral-200" aria-hidden="true" />
+                    <div className="inline-flex items-center gap-2.5 rounded-full border border-neutral-200 bg-white px-4 py-1.5 shadow-sm">
+                      <img
+                        src={BRAND.logoUrl}
+                        alt="TVK Logo"
+                        className="h-7 w-7 rounded-full object-contain"
+                      />
+                      <span className="font-tamil text-sm font-extrabold text-neutral-900">
+                        {isTamil ? QUOTE_CONTENT.attributionTa : QUOTE_CONTENT.attributionEn}
+                      </span>
+                    </div>
+                    <span className="h-px flex-1 bg-neutral-200" aria-hidden="true" />
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-tamil text-xs font-bold uppercase tracking-widest text-neutral-500">
+                    {pillars.map((word, idx) => (
+                      <span key={word} className="inline-flex items-center gap-4">
+                        <span>{word}</span>
+                        {idx < pillars.length - 1 && (
+                          <span className="text-[#C8102E]" aria-hidden="true">
+                            •
+                          </span>
+                        )}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
             </div>
-
-            <p className="quote-reveal font-display text-xs font-extrabold uppercase tracking-[0.32em] text-[#D71920]">
-              {QUOTE_CONTENT.eyebrow}
-            </p>
-
-            <blockquote className="quote-reveal font-tamil mt-6 text-3xl font-black leading-[1.35] text-[#8B0000] sm:text-5xl">
-              <span>{QUOTE_CONTENT.quoteBeforeHighlight} </span>
-              <span className="text-[#D49B00]">
-                {QUOTE_CONTENT.quoteHighlight}
-              </span>{' '}
-              <span>{QUOTE_CONTENT.quoteAfterHighlight}</span>
-            </blockquote>
-
-            <p className="quote-reveal font-display mt-8 text-xs font-extrabold uppercase tracking-[0.26em] text-[#B8860B]">
-              {QUOTE_CONTENT.attribution}
-            </p>
           </div>
-        </div>
-        </AnimatedContent>
+        </Reveal>
       </div>
     </section>
   );

@@ -1,95 +1,275 @@
 @import "tailwindcss";
-@import "./animations.css";
 
 :root {
-  --tvk-red: #D71920;
-  --tvk-deep-red: #8B0000;
-  --tvk-yellow: #FFD600;
-  --tvk-gold: #D49B00;
+  --tvk-red: #C8102E;
+  --tvk-red-dark: #990D23;
+  --tvk-yellow: #FACC15;
+  --tvk-yellow-dark: #CA8A04;
   --tvk-white: #FFFFFF;
-  --tvk-ivory: #FFFDF8;
-  --tvk-ink: #1A0808;
+  --tvk-ink: #111827;
+  --tvk-muted: #4B5563;
 }
 
 @layer base {
   html {
-    background-color: var(--tvk-white);
-    color: var(--tvk-ink);
-    font-family: 'Inter', 'Poppins', 'Noto Sans Tamil', sans-serif;
+    background-color: #FFFFFF;
+    color: #111827;
+    font-family: 'Inter', 'Noto Sans Tamil', system-ui, -apple-system, sans-serif;
     scroll-behavior: smooth;
     overflow-x: hidden;
   }
 
   body {
-    background-color: var(--tvk-white);
-    color: var(--tvk-ink);
+    background-color: #FFFFFF;
+    color: #111827;
     overflow-x: hidden;
     margin: 0;
+    -webkit-font-smoothing: antialiased;
   }
 
   :focus-visible {
     outline: 2px solid var(--tvk-red);
-    outline-offset: 3px;
+    outline-offset: 2px;
   }
 }
 
 .font-tamil {
-  font-family: 'Noto Sans Tamil', 'Hind Madurai', sans-serif;
+  font-family: 'Noto Sans Tamil', 'Hind Madurai', system-ui, sans-serif;
 }
 
 .font-display {
-  font-family: 'Montserrat', 'Poppins', 'Noto Sans Tamil', sans-serif;
+  font-family: 'Montserrat', 'Inter', 'Noto Sans Tamil', sans-serif;
 }
 
 .font-body {
-  font-family: 'Inter', 'Poppins', 'Noto Sans Tamil', sans-serif;
+  font-family: 'Inter', 'Noto Sans Tamil', system-ui, sans-serif;
 }
 
-/* Brand Gradients (White, Red, Gold) */
-.bg-tvk-red-gradient {
-  background: linear-gradient(135deg, #D71920 0%, #A80D14 50%, #8B0000 100%);
+/* Crisp TVK flag stripe accent */
+.tvk-flag-bar {
+  background: linear-gradient(
+    90deg,
+    #C8102E 0%,
+    #C8102E 33.33%,
+    #FACC15 33.33%,
+    #FACC15 66.66%,
+    #C8102E 66.66%,
+    #C8102E 100%
+  );
 }
 
-.bg-tvk-yellow-gradient {
-  background: linear-gradient(135deg, #FFF000 0%, #FFD600 50%, #FFB800 100%);
+/* --- Lightweight GPU-only 60fps Animations (transform + opacity only) --- */
+
+@keyframes tvkFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
-.text-tvk-yellow-gradient {
-  background: linear-gradient(180deg, #FFE64D 0%, #FFD600 55%, #D49B00 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+@keyframes tvkFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
 }
 
-.text-tvk-red-gradient {
-  background: linear-gradient(135deg, #D71920 0%, #8B0000 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+@keyframes tvkMarquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
 
-/* Subtle paper grain overlay */
-.poster-grain {
-  background-image: radial-gradient(rgba(139, 0, 0, 0.03) 1px, transparent 0);
-  background-size: 24px 24px;
+@keyframes tvkModalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
 }
 
-/* Custom scrollbar */
+@keyframes tvkFlagWave {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.tvk-flag-wave {
+  animation: tvkFlagWave 12s linear infinite;
+  will-change: transform;
+}
+
+.tvk-flag-wave-slow {
+  animation: tvkFlagWave 18s linear infinite reverse;
+  will-change: transform;
+}
+
+@keyframes tvkSparkRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.6) rotate(0deg);
+  }
+  20% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -110px, 0) scale(1.05) rotate(28deg);
+  }
+}
+
+@keyframes tvkRayBreathe {
+  0%, 100% {
+    opacity: 0.32;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.62;
+    transform: scale(1.04);
+  }
+}
+
+.tvk-spark-rise {
+  animation: tvkSparkRise var(--spark-dur, 4.8s) ease-out var(--spark-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.tvk-ray-breathe {
+  animation: tvkRayBreathe 4.2s ease-in-out infinite;
+  transform-origin: 240px 260px;
+  will-change: transform, opacity;
+}
+
+.tvk-hero-in {
+  animation: tvkFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tvk-delay-1 { animation-delay: 80ms; }
+.tvk-delay-2 { animation-delay: 160ms; }
+.tvk-delay-3 { animation-delay: 240ms; }
+.tvk-delay-4 { animation-delay: 320ms; }
+
+.tvk-float {
+  animation: tvkFloat 4.5s ease-in-out infinite;
+}
+
+.tvk-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: tvkMarquee 28s linear infinite;
+}
+
+.tvk-marquee-wrap:hover .tvk-marquee-track {
+  animation-play-state: paused;
+}
+
+.tvk-modal-in {
+  animation: tvkModalIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Scroll-triggered Reveal (IntersectionObserver) */
+.tvk-reveal {
+  opacity: 0;
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.tvk-reveal-up {
+  transform: translate3d(0, 22px, 0);
+}
+
+.tvk-reveal-left {
+  transform: translate3d(-24px, 0, 0);
+}
+
+.tvk-reveal-right {
+  transform: translate3d(24px, 0, 0);
+}
+
+.tvk-reveal-scale {
+  transform: scale(0.96);
+}
+
+.tvk-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Tactile button sheen on hover */
+.tvk-btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.tvk-btn-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.tvk-btn-sheen:hover::after {
+  transform: translateX(120%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tvk-hero-in,
+  .tvk-float,
+  .tvk-marquee-track,
+  .tvk-modal-in,
+  .tvk-flag-wave,
+  .tvk-flag-wave-slow,
+  .tvk-spark-rise,
+  .tvk-ray-breathe {
+    animation: none !important;
+  }
+  .tvk-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #FFFDF8;
+  background: #FFFFFF;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D71920;
+  background: #D1D5DB;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #8B0000;
+  background: #C8102E;
 }
-
-/* Keep native mouse cursor always visible */

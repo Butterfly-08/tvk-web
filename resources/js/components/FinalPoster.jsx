@@ -1,99 +1,72 @@
-import { motion } from 'framer-motion';
-import { ArrowUp } from 'lucide-react';
-import ParticleCanvas from './ParticleCanvas';
-import StarBorder from './StarBorder';
-import MaskedHeading from './MaskedHeading';
-import { BRAND, FINAL_POSTER_CONTENT } from '../data/posterContent';
+import { ArrowUpRight } from 'lucide-react';
+import { BRAND } from '../data/posterContent';
 import { useLanguage } from '../context/LanguageContext';
+import Reveal from './Reveal';
 
-/**
- * Section 8: Final Poster Section (White, Red & Gold Theatrical Finale)
- */
-export default function FinalPoster() {
+export default function FinalPoster({ onOpenDownload }) {
   const { isTamil } = useLanguage();
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
 
   return (
     <section
       id="final-poster"
-      className="relative flex min-h-[72vh] items-center justify-center overflow-hidden bg-white py-24 sm:py-32"
+      className="relative overflow-hidden bg-[#A01616] text-white"
     >
-      {/* Warm Gold & Crimson Atmospheric Backdrop */}
+      {/* Subtle Crowd Silhouette Backdrop on Bottom Right */}
       <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(circle at 50% 42%, rgba(255, 214, 0, 0.24) 0%, rgba(215, 25, 32, 0.1) 42%, #FFFFFF 82%)',
-        }}
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-44 opacity-[0.14]"
         aria-hidden="true"
-      />
-
-      <ParticleCanvas className="absolute inset-0 z-[1] opacity-70" density={40} />
-
-      <div className="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-        {/* Centered Final Poster Visual */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.92 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, amount: 0.35 }}
-          transition={{ duration: 0.65 }}
-          className="mx-auto mb-8 h-52 w-52 overflow-hidden rounded-3xl border-4 border-[#FFD600] bg-white p-1.5 shadow-[0_24px_60px_rgba(215,25,32,0.22)] sm:h-64 sm:w-64"
-        >
-          <img
-            src={BRAND.finalPosterImageUrl}
-            alt="Tamilaga Vettri Kazhagam Final Poster"
-            className="h-full w-full rounded-2xl object-cover object-top"
+      >
+        <svg viewBox="0 0 1440 200" preserveAspectRatio="none" className="h-full w-full">
+          <path
+            fill="#4A0404"
+            d="M0,200 L0,145 Q40,120 75,142 T150,138 T220,145 T300,135 T380,146 T460,132 T540,144 T620,130 T700,142 T780,136 T860,144 T940,128 T1020,142 T1100,134 T1180,145 T1260,132 T1340,140 T1440,135 L1440,200 Z"
           />
-        </motion.div>
+        </svg>
+      </div>
 
-        <MaskedHeading
-          text={isTamil ? BRAND.tamilName : FINAL_POSTER_CONTENT.heading}
-          tag="h2"
-          src={BRAND.officialFlagUrl}
-          fillScale={1.25}
-          parallax={26}
-          brightness={1.15}
-          saturation={1.3}
-          reveal="rise"
-          trigger="view"
-          outline
-          outlineColor="#D71920"
-          outlineWidth={1.4}
-          weight={900}
-          textScale={0.055}
-          className="font-display uppercase"
-        />
+      <div className="relative z-10 mx-auto w-full max-w-[1600px]">
+        <div className="grid grid-cols-1 items-center lg:grid-cols-12">
+          {/* Left Side: Seamless Silk Waving TVK Flag + Waving Leader Artwork */}
+          <div className="relative flex items-end justify-start self-end lg:col-span-5">
+            <img
+              src={BRAND.joinMovementUrl}
+              alt={isTamil ? BRAND.tamilName : BRAND.fullName}
+              loading="lazy"
+              className="block h-auto w-full max-w-[560px] select-none"
+            />
+          </div>
 
-        <p className="font-tamil mt-4 text-2xl font-extrabold text-[#D71920] sm:text-3xl">
-          {FINAL_POSTER_CONTENT.tamilLine}
-        </p>
-
-        <p className="mx-auto mt-5 max-w-2xl text-sm font-medium leading-relaxed text-[#4A1C1C] sm:text-base">
-          {isTamil
-            ? 'வெள்ளை, சிவப்பு மற்றும் பொன் நிறங்களில் ஒற்றுமை, கண்ணியம் மற்றும் தமிழ்நாட்டின் ஒளிமயமான எதிர்காலத்தைக் கொண்டாடும் டிஜிட்டல் போஸ்டர்.'
-            : FINAL_POSTER_CONTENT.closingMessage}
-        </p>
-
-        <div className="mt-10 flex justify-center">
-          <StarBorder
-            onClick={scrollToTop}
-            theme="light"
-            color="#D71920"
-            trailColor="#FFD600"
-            backgroundColor="#FFD600"
-            textColor="#8B0000"
-            borderColor="rgba(215, 25, 32, 0.55)"
-            thickness={2}
-            radius={999}
-            stars={2}
-            sparkle
-            className="!px-8 !py-4 font-display text-xs font-black uppercase tracking-[0.22em] shadow-[0_10px_30px_rgba(255,214,0,0.45)]"
+          {/* Right Side: Join the Movement Copy + Yellow Download Button */}
+          <Reveal
+            variant="up"
+            className="flex flex-col justify-center px-6 py-10 sm:px-10 lg:col-span-7 lg:py-14 lg:pr-14 xl:pr-20"
           >
-            <span>{isTamil ? 'மேலே செல்ல' : FINAL_POSTER_CONTENT.ctaLabel}</span>
-            <ArrowUp className="h-4 w-4" />
-          </StarBorder>
+            <div className="max-w-2xl">
+              <h2 className="font-display text-4xl font-black tracking-tight text-white sm:text-5xl">
+                {isTamil ? 'இயக்கத்தில் இணையுங்கள்' : 'Join the movement'}
+              </h2>
+
+              <p className="font-tamil mt-5 text-base leading-relaxed text-white/90 sm:text-lg">
+                {isTamil
+                  ? 'எல்லோருக்கும் எல்லாம் கிடைக்க வேண்டும் என்ற உயர்ந்த நோக்கத்தோடு, மக்களுக்காக, மக்களுடன், மக்களில் ஒருவராக மக்கள் மைய அரசியலை முன்னெடுக்கிறது தமிழக வெற்றிக் கழகம். இந்த மாற்றத்தின் பயணத்தில் நீங்களும் இணைந்து உங்கள் பங்களிப்பை வழங்குங்கள்.'
+                  : 'Driven by the core vision that everyone deserves everything, Tamilaga Vettri Kazhagam works to advance people-centric politics — for the people, with the people, as one among the people. Be a part of this movement — join the party today and make your contribution count.'}
+              </p>
+
+              {/* Right-Aligned Yellow-Gold Download Button -> Opens Google Play & App Store Chooser */}
+              <div className="mt-7 flex justify-start sm:justify-end">
+                <button
+                  type="button"
+                  onClick={() => onOpenDownload && onOpenDownload()}
+                  className="tvk-btn-sheen group inline-flex items-center gap-3 rounded-xl bg-[#FACC15] px-5 py-3 font-tamil text-base font-extrabold text-[#7A0B0E] shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FDE047]"
+                >
+                  <span>{isTamil ? 'பதிவிறக்கம்' : 'Download'}</span>
+                  <span className="flex h-7 w-7 items-center justify-center rounded-md bg-white/55 text-[#7A0B0E] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                    <ArrowUpRight className="h-4 w-4 stroke-[2.75]" />
+                  </span>
+                </button>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>

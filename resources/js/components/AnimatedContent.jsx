@@ -168,6 +168,7 @@ const AnimatedContent = ({
         start,
         once,
         onEnter: () => tl.play(),
+        onEnterBack: once ? () => tl.play() : undefined,
         onLeaveBack: once
           ? undefined
           : () => {

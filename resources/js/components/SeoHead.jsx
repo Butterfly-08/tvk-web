@@ -1,104 +1,70 @@
 import { useEffect } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 
-const SEO_META = {
+const PAGE_META = {
   home: {
-    en: {
-      title: 'TVK | Tamilaga Vettri Kazhagam — White, Red & Gold Digital Poster',
-      description:
-        'Explore the Tamilaga Vettri Kazhagam (TVK) digital poster experience in White, Crimson Red, and Royal Gold — vision, flag showcase, blog, and gallery.',
-    },
-    ta: {
-      title: 'தமிழக வெற்றிக் கழகம் (TVK) | டிஜிட்டல் போஸ்டர் இணையதளம்',
-      description:
-        'மக்களுக்காக... மக்களுடன்... தமிழக வெற்றிக் கழகத்தின் வெள்ளை, சிவப்பு மற்றும் பொன் நிற டிஜிட்டல் போஸ்டர், கொள்கைகள், வலைப்பதிவு மற்றும் காட்சியகம்.',
-    },
+    enTitle: 'Tamilaga Vettri Kazhagam (TVK) | Equality for All by Birth',
+    taTitle: 'தமிழக வெற்றிக் கழகம் (TVK) | பிறப்பொக்கும் எல்லா உயிர்க்கும்',
+    enDesc:
+      'Tamilaga Vettri Kazhagam (TVK) — Standing with the people of Tamil Nadu for social justice, quality education, and clean governance.',
+    taDesc:
+      'தமிழக வெற்றிக் கழகம் (TVK) — பிறப்பொக்கும் எல்லா உயிர்க்கும் என்ற அடிப்படையில் சமூக நீதி, கல்வி மற்றும் மக்கள் நலனுக்கான இயக்கம்.',
   },
   about: {
-    en: {
-      title: 'About TVK | Tamilaga Vettri Kazhagam',
-      description:
-        'Learn about Tamilaga Vettri Kazhagam (TVK), its founding principles, flag identity, and public welfare focus.',
-    },
-    ta: {
-      title: 'அறிமுகம் | தமிழக வெற்றிக் கழகம் (TVK)',
-      description:
-        'தமிழக வெற்றிக் கழகத்தின் அறிமுகம், கொடி அடையாளம் மற்றும் மக்கள் நலக் கொள்கைகள்.',
-    },
+    enTitle: 'About TVK | Tamilaga Vettri Kazhagam',
+    taTitle: 'கழகம் பற்றி | தமிழக வெற்றிக் கழகம்',
+    enDesc:
+      'Learn about the founding of Tamilaga Vettri Kazhagam, the meaning of the TVK flag, and the social reformers who guide our movement.',
+    taDesc:
+      'தமிழக வெற்றிக் கழகத்தின் தொடக்கம், வாகை மலர் கழகக் கொடியின் பொருள் மற்றும் நம் கொள்கை வழிகாட்டிகள்.',
   },
   vision: {
-    en: {
-      title: 'Vision & Core Values | Tamilaga Vettri Kazhagam (TVK)',
-      description:
-        'Discover TVK’s core values: Social Responsibility, Education, Public Welfare, and Balanced Development.',
-    },
-    ta: {
-      title: 'தொலைநோக்கு & மதிப்புகள் | தமிழக வெற்றிக் கழகம் (TVK)',
-      description:
-        'சமூகப் பொறுப்பு, கல்வி மேம்பாடு, மக்கள் நலன் மற்றும் வளர்ச்சிப் பாதை குறித்த முதன்மை மதிப்புகள்.',
-    },
+    enTitle: 'Blogs | Tamilaga Vettri Kazhagam (TVK)',
+    taTitle: 'கட்டுரைகள் & கொள்கைகள் | தமிழக வெற்றிக் கழகம்',
+    enDesc:
+      'In-depth blogs, manifesto chapters, guiding leaders, and 38-district vision from Tamilaga Vettri Kazhagam (TVK).',
+    taDesc:
+      'தமிழக வெற்றிக் கழகத்தின் விரிவான கட்டுரைகள், கொள்கை அறிக்கை, வழிகாட்டிகள் மற்றும் 38 மாவட்ட வளர்ச்சித் திட்டம்.',
   },
   blog: {
-    en: {
-      title: 'TVK Blog & Editorial Stories | Tamilaga Vettri Kazhagam',
-      description:
-        'Read bilingual English and Tamil editorial articles on public welfare, youth education, and Tamil Nadu heritage.',
-    },
-    ta: {
-      title: 'TVK வலைப்பதிவு | தமிழக வெற்றிக் கழகம்',
-      description:
-        'மக்கள் நலன், கல்வி மற்றும் சமூக முன்னேற்றம் குறித்த தமிழ் மற்றும் ஆங்கில கட்டுரைகள்.',
-    },
+    enTitle: 'News & Articles | Tamilaga Vettri Kazhagam (TVK)',
+    taTitle: 'செய்திகள் & கட்டுரைகள் | தமிழக வெற்றிக் கழகம்',
+    enDesc:
+      'Updates, articles, and public welfare notes from Tamilaga Vettri Kazhagam across Tamil Nadu.',
+    taDesc:
+      'தமிழக வெற்றிக் கழகத்தின் அறிவிப்புகள், கட்டுரைகள் மற்றும் மக்கள் நலப் பணிகள்.',
   },
   gallery: {
-    en: {
-      title: 'Poster Gallery | Tamilaga Vettri Kazhagam (TVK)',
-      description:
-        'Browse curated TVK digital posters, campaign visuals, and flag showcases in high resolution.',
-    },
-    ta: {
-      title: 'போஸ்டர் காட்சியகம் | தமிழக வெற்றிக் கழகம் (TVK)',
-      description:
-        'தேர்ந்தெடுக்கப்பட்ட தமிழக வெற்றிக் கழக டிஜிட்டல் போஸ்டர்கள் மற்றும் காட்சித் தொகுப்பு.',
-    },
+    enTitle: 'Photo Gallery | Tamilaga Vettri Kazhagam (TVK)',
+    taTitle: 'புகைப்படத் தொகுப்பு | தமிழக வெற்றிக் கழகம்',
+    enDesc:
+      'Campaign posters, conference visuals, and movement photographs of Tamilaga Vettri Kazhagam.',
+    taDesc:
+      'தமிழக வெற்றிக் கழகத்தின் மாநாட்டுப் படங்கள், போஸ்டர்கள் மற்றும் மக்கள் சந்திப்புத் தொகுப்பு.',
   },
   contact: {
-    en: {
-      title: 'Contact & Channels | Tamilaga Vettri Kazhagam (TVK)',
-      description:
-        'Connect with Tamilaga Vettri Kazhagam digital poster channels and community updates.',
-    },
-    ta: {
-      title: 'தொடர்பு கொள்ள | தமிழக வெற்றிக் கழகம் (TVK)',
-      description:
-        'தமிழக வெற்றிக் கழகத்தின் அதிகாரப்பூர்வ சமூக ஊடக இணைப்புகள் மற்றும் தொடர்பு விவரங்கள்.',
-    },
+    enTitle: 'Contact | Tamilaga Vettri Kazhagam (TVK)',
+    taTitle: 'தொடர்பு கொள்ள | தமிழக வெற்றிக் கழகம்',
+    enDesc:
+      'Connect with Tamilaga Vettri Kazhagam offices, district outreach coordinators, and official communication channels.',
+    taDesc:
+      'தமிழக வெற்றிக் கழக தலைமை அலுவலகம் மற்றும் அதிகாரப்பூர்வ தொடர்பு விவரங்கள்.',
   },
 };
 
-/**
- * Dynamically updates document title, meta description, and html lang attribute
- * whenever the active page or language (EN / TA) changes.
- */
 export default function SeoHead({ activePage = 'home' }) {
-  const { lang } = useLanguage();
+  const { isTamil } = useLanguage();
 
   useEffect(() => {
-    const pageMeta = SEO_META[activePage] || SEO_META.home;
-    const localized = pageMeta[lang] || pageMeta.en;
-
-    document.title = localized.title;
-    document.documentElement.lang = lang === 'ta' ? 'ta' : 'en';
+    const meta = PAGE_META[activePage] || PAGE_META.home;
+    document.title = isTamil ? meta.taTitle : meta.enTitle;
+    document.documentElement.lang = isTamil ? 'ta' : 'en';
 
     const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute('content', localized.description);
-
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', localized.title);
-
-    const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', localized.description);
-  }, [activePage, lang]);
+    if (descEl) {
+      descEl.setAttribute('content', isTamil ? meta.taDesc : meta.enDesc);
+    }
+  }, [activePage, isTamil]);
 
   return null;
 }

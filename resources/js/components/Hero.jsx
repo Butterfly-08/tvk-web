@@ -1,261 +1,284 @@
-import { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ChevronDown, Sparkles, Award } from 'lucide-react';
-import ParticleCanvas from './ParticleCanvas';
-import StarBorder from './StarBorder';
+import { useEffect, useState } from 'react';
+import { ArrowRight } from 'lucide-react';
 import { BRAND } from '../data/posterContent';
 import { useLanguage } from '../context/LanguageContext';
 
-gsap.registerPlugin(ScrollTrigger);
-
-const MARQUEE_ITEMS = [
-  'தமிழக வெற்றிக் கழகம்',
-  '•',
-  'மக்களுக்காக... மக்களுடன்...',
-  '•',
-  'TAMILAGA VETTRI KAZHAGAM',
-  '•',
-  'பிறப்பொக்கும் எல்லா உயிர்க்கும்',
-  '•',
-  'ஒரு புதிய பயணத்தின் தொடக்கம்',
-  '•',
+/* Lightweight GPU-animated rising TVK stars & petal sparks behind the leader cutout */
+const HERO_SPARKS = [
+  { x: '16%', bottom: '28%', size: 14, color: '#C8102E', dur: '4.4s', delay: '0s', shape: 'star' },
+  { x: '26%', bottom: '46%', size: 11, color: '#EAB308', dur: '5.2s', delay: '0.8s', shape: 'diamond' },
+  { x: '36%', bottom: '22%', size: 10, color: '#C8102E', dur: '4.8s', delay: '1.6s', shape: 'star' },
+  { x: '68%', bottom: '26%', size: 13, color: '#EAB308', dur: '4.6s', delay: '0.4s', shape: 'star' },
+  { x: '78%', bottom: '42%', size: 10, color: '#C8102E', dur: '5.4s', delay: '1.2s', shape: 'diamond' },
+  { x: '84%', bottom: '24%', size: 12, color: '#EAB308', dur: '4.9s', delay: '2.1s', shape: 'star' },
+  { x: '22%', bottom: '62%', size: 9, color: '#C8102E', dur: '5.0s', delay: '2.6s', shape: 'star' },
+  { x: '74%', bottom: '58%', size: 11, color: '#C8102E', dur: '4.5s', delay: '1.8s', shape: 'star' },
+  { x: '56%', bottom: '66%', size: 9, color: '#EAB308', dur: '5.6s', delay: '0.6s', shape: 'diamond' },
+  { x: '44%', bottom: '52%', size: 10, color: '#EAB308', dur: '4.7s', delay: '3.0s', shape: 'star' },
 ];
 
-/**
- * Section 1: Main Cinematic Hero Poster (White, Red & Gold Theme, Bilingual EN / TA)
- */
-export default function Hero() {
-  const heroRef = useRef(null);
-  const portraitRef = useRef(null);
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+export default function Hero({ onNavigate }) {
   const { isTamil } = useLanguage();
+  const [districtCount, setDistrictCount] = useState(38);
 
+  /* Smooth lightweight count-up animation for the 38 districts stat */
   useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
-
-    const ctx = gsap.context(() => {
-      gsap.from('.hero-stagger', {
-        y: 36,
-        opacity: 0,
-        duration: 0.9,
-        stagger: 0.14,
-        ease: 'power3.out',
-      });
-
-      if (portraitRef.current) {
-        gsap.from(portraitRef.current, {
-          scale: 0.94,
-          opacity: 0,
-          duration: 1.05,
-          ease: 'power3.out',
-          delay: 0.2,
-        });
-
-        gsap.to(portraitRef.current, {
-          yPercent: 8,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: heroRef.current,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: true,
-          },
-        });
-      }
-    }, heroRef);
-
-    return () => ctx.revert();
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let frame = 0;
+    const start = performance.now();
+    const duration = 900;
+    const tick = (now) => {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setDistrictCount(Math.max(1, Math.round(eased * 38)));
+      if (progress < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
   }, []);
 
-  const handlePointerMove = (e) => {
-    if (window.innerWidth < 1024) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const nx = (e.clientX - rect.left) / rect.width - 0.5;
-    const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ rx: -ny * 4, ry: nx * 5 });
+  const scrollToSection = (selector) => {
+    const el = document.querySelector(selector);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  const handlePointerLeave = () => {
-    setTilt({ rx: 0, ry: 0 });
-  };
-
-  const scrollToNext = () => {
-    const next = document.querySelector('#introduction');
-    if (next) next.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
+  const tickerItems = isTamil
+    ? [
+        BRAND.tamilName,
+        BRAND.mottoTamil,
+        'மக்களுக்காக... மக்களுடன்...',
+        'சமூக நீதி • கல்வி • மக்கள் நலன்',
+      ]
+    : [
+        BRAND.fullName,
+        BRAND.mottoEnglish,
+        'For the People, With the People',
+        'Social Justice • Education • Public Welfare',
+      ];
 
   return (
-    <section
-      id="hero"
-      ref={heroRef}
-      onMouseMove={handlePointerMove}
-      onMouseLeave={handlePointerLeave}
-      className="relative flex min-h-screen w-full flex-col justify-center overflow-hidden bg-[#FFFFFF] pt-24 pb-20"
-    >
-      {/* Layer 1: Pure White Base */}
-      <div
-        className="absolute inset-0 z-0 bg-white"
-        aria-hidden="true"
-      />
-
-      {BRAND.heroBgImageUrl && (
+    <section id="hero" className="relative overflow-hidden bg-white pt-20 sm:pt-24">
+      {/* Main Hero Area with Refined Lighter Full-Width Waving TVK Flag */}
+      <div className="relative bg-white">
+        {/* Sleeker, Softer-Density Waving TVK Flag (Red - Yellow - Red) Across Full Width */}
         <div
-          className="pointer-events-none absolute inset-0 z-[1] opacity-[0.08] mix-blend-multiply"
-          style={{
-            backgroundImage: `url(${BRAND.heroBgImageUrl})`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center top',
-          }}
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[155px] overflow-hidden opacity-[0.76] sm:h-[185px] lg:h-[215px]"
           aria-hidden="true"
-        />
-      )}
-
-      <div
-        className="animate-ray-pulse pointer-events-none absolute inset-0 z-[2]"
-        style={{
-          background:
-            'conic-gradient(from 200deg at 72% 45%, transparent 0deg, rgba(255, 214, 0, 0.22) 22deg, transparent 50deg, rgba(215, 25, 32, 0.14) 82deg, transparent 120deg)',
-        }}
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute inset-0 z-[2]"
-        style={{
-          background:
-            'radial-gradient(circle at 74% 45%, rgba(255, 214, 0, 0.34) 0%, rgba(215, 25, 32, 0.16) 40%, transparent 72%)',
-        }}
-        aria-hidden="true"
-      />
-
-      <ParticleCanvas className="absolute inset-0 z-[3] opacity-80" density={65} />
-
-      <div
-        className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8"
-        style={{
-          transform: `perspective(1200px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
-          transition: 'transform 0.25s ease-out',
-        }}
-      >
-        <div className="lg:col-span-7 text-left">
-          <div className="hero-stagger mb-5 inline-flex items-center gap-2 rounded-full border border-[#D49B00]/60 bg-white/95 px-4 py-1.5 shadow-[0_4px_16px_rgba(255,214,0,0.22)] backdrop-blur-sm">
-            <Sparkles className="h-3.5 w-3.5 text-[#D71920]" />
-            <span className="font-tamil text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#8B0000]">
-              {isTamil ? BRAND.tamilName : `${BRAND.tamilName} • ${BRAND.shortName}`}
-            </span>
-          </div>
-
-          <h1 className="hero-stagger font-tamil text-4xl font-black leading-[1.15] tracking-tight sm:text-6xl lg:text-7xl">
-            <span className="block text-[#8B0000] drop-shadow-[0_4px_12px_rgba(139,0,0,0.12)]">
-              {isTamil ? BRAND.heroHeadlineLine1 : 'FOR THE PEOPLE...'}
-            </span>
-            <span className="mt-2 block text-[#D71920] drop-shadow-[0_4px_16px_rgba(215,25,32,0.18)]">
-              {isTamil ? BRAND.heroHeadlineLine2 : 'WITH THE PEOPLE...'}
-            </span>
-          </h1>
-
-          <div className="hero-stagger mt-6 flex items-center gap-4">
-            <span
-              className="h-1.5 w-16 rounded-full bg-gradient-to-r from-[#D71920] via-[#FFD600] to-[#8B0000]"
-              aria-hidden="true"
+        >
+          {/* Primary Seamless Waving Red - Yellow - Red Flag Ribbon */}
+          <svg
+            viewBox="0 0 2880 340"
+            preserveAspectRatio="none"
+            className="tvk-flag-wave absolute bottom-0 left-0 h-full w-[200%]"
+          >
+            {/* Top Crimson Red Band (Slimmer, Refined Proportions) */}
+            <path
+              fill="#C8102E"
+              d="M0,96 C240,52 480,140 720,96 C960,52 1200,140 1440,96 C1680,52 1920,140 2160,96 C2400,52 2640,140 2880,96 L2880,174 C2640,218 2400,130 2160,174 C1920,218 1680,130 1440,174 C1200,218 960,130 720,174 C480,218 240,130 0,174 Z"
             />
-            <p className="font-display text-sm font-black uppercase tracking-[0.24em] text-[#1A0808] sm:text-base">
-              {isTamil ? BRAND.tamilName : BRAND.fullName}
-            </p>
-          </div>
+            {/* Middle Golden Yellow Band */}
+            <path
+              fill="#FACC15"
+              d="M0,172 C240,128 480,216 720,172 C960,128 1200,216 1440,172 C1680,128 1920,216 2160,172 C2400,128 2640,216 2880,172 L2880,260 C2640,304 2400,216 2160,260 C1920,304 1680,216 1440,260 C1200,304 960,216 720,260 C480,304 240,216 0,260 Z"
+            />
+            {/* Bottom Crimson Red Band */}
+            <path
+              fill="#C8102E"
+              d="M0,258 C240,214 480,302 720,258 C960,214 1200,302 1440,258 C1680,214 1920,302 2160,258 C2400,214 2640,302 2880,258 L2880,340 L0,340 Z"
+            />
+          </svg>
 
-          <p className="hero-stagger font-tamil mt-4 max-w-xl text-lg font-semibold leading-relaxed text-[#4A1C1C] sm:text-xl">
-            {isTamil
-              ? BRAND.heroTagline
-              : 'The Beginning of a New Journey — மக்களுக்காக... மக்களுடன்...'}
-          </p>
-
-          <div className="hero-stagger mt-9 flex flex-wrap items-center gap-5">
-            <motion.button
-              type="button"
-              onClick={scrollToNext}
-              whileHover={{ scale: 1.04, y: -2 }}
-              whileTap={{ scale: 0.97 }}
-              transition={{ type: 'spring', stiffness: 360, damping: 20 }}
-              className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-tvk-red-gradient px-8 py-4 font-display text-xs font-black uppercase tracking-[0.2em] text-[#FFD600] shadow-[0_10px_30px_rgba(215,25,32,0.38)] transition-shadow hover:shadow-[0_14px_40px_rgba(215,25,32,0.55)]"
-            >
-              <span>{isTamil ? 'மேலும் அறிக' : BRAND.heroCta}</span>
-              <ChevronDown className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-1" />
-            </motion.button>
-
-            <StarBorder
-              as="a"
-              href="#flag-showcase"
-              onClick={(e) => {
-                e.preventDefault();
-                document.querySelector('#flag-showcase')?.scrollIntoView({ behavior: 'smooth' });
-              }}
-              theme="light"
-              color="#D71920"
-              trailColor="#FFD600"
-              backgroundColor="#FFD600"
-              textColor="#8B0000"
-              borderColor="rgba(215, 25, 32, 0.5)"
-              thickness={2}
-              radius={999}
-              stars={2}
-              sparkle
-              className="!px-7 !py-3.5 font-display text-xs font-black uppercase tracking-[0.16em] shadow-[0_6px_20px_rgba(255,214,0,0.4)]"
-            >
-              {isTamil ? 'கொடி காட்சி' : 'Flag Showcase'}
-            </StarBorder>
-          </div>
+          {/* Subtle Secondary Cloth-Ripple Layer */}
+          <svg
+            viewBox="0 0 2880 340"
+            preserveAspectRatio="none"
+            className="tvk-flag-wave-slow absolute bottom-0 left-0 h-full w-[200%] opacity-15"
+          >
+            <path
+              fill="#990D23"
+              d="M0,126 C360,84 1080,168 1440,126 C1800,84 2520,168 2880,126 L2880,156 C2520,198 1800,114 1440,156 C1080,198 360,114 0,156 Z"
+            />
+            <path
+              fill="#CA8A04"
+              d="M0,210 C360,168 1080,252 1440,210 C1800,168 2520,252 2880,210 L2880,240 C2520,282 1800,198 1440,240 C1080,282 360,198 0,240 Z"
+            />
+          </svg>
         </div>
 
-        <div ref={portraitRef} className="lg:col-span-5 flex justify-center lg:justify-end">
-          <div className="relative w-full max-w-[390px] sm:max-w-[430px]">
-            <div
-              className="absolute -inset-5 rounded-3xl bg-gradient-to-tr from-[#D71920]/40 via-[#FFD600]/45 to-[#8B0000]/30 opacity-90 blur-2xl"
-              aria-hidden="true"
-            />
+        {/* Hero Foreground Content */}
+        <div className="relative z-10 mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10 xl:px-12">
+          <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-6">
+            {/* Left Editorial Column */}
+            <div className="pt-8 pb-10 sm:pt-12 sm:pb-12 lg:col-span-6 lg:pt-14 lg:pb-14 xl:col-span-7">
+              <div className="tvk-hero-in inline-flex items-center gap-2.5 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 shadow-sm">
+                <img
+                  src={BRAND.logoUrl}
+                  alt="TVK Emblem"
+                  className="h-5 w-5 rounded-full object-contain"
+                />
+                <span className="font-tamil text-xs font-bold text-[#C8102E]">
+                  {isTamil
+                    ? `${BRAND.tamilName} • ${BRAND.mottoTamil}`
+                    : `${BRAND.fullName} — ${BRAND.mottoEnglish}`}
+                </span>
+              </div>
 
-            <div className="absolute -right-3 -top-3 z-20 flex h-14 w-14 items-center justify-center rounded-2xl border-2 border-white bg-tvk-yellow-gradient text-[#8B0000] shadow-[0_8px_24px_rgba(215,25,32,0.3)]">
-              <Award className="h-7 w-7" />
+              <h1 className="tvk-hero-in tvk-delay-1 font-tamil mt-5 text-4xl font-black leading-[1.08] tracking-tight text-neutral-900 sm:text-5xl lg:text-6xl xl:text-7xl">
+                <span className="block">
+                  {isTamil ? BRAND.heroHeadlineTamil1 : BRAND.heroHeadlineEn1}
+                </span>
+                <span className="mt-1 block text-[#C8102E]">
+                  {isTamil ? BRAND.heroHeadlineTamil2 : BRAND.heroHeadlineEn2}
+                </span>
+              </h1>
+
+              <div
+                className="tvk-hero-in tvk-delay-2 mt-5 h-1 w-24 tvk-flag-bar rounded-full"
+                aria-hidden="true"
+              />
+
+              <p className="tvk-hero-in tvk-delay-2 font-tamil mt-5 max-w-2xl text-base leading-relaxed text-neutral-700 sm:text-lg">
+                {isTamil ? BRAND.heroLeadTamil : BRAND.heroLeadEn}
+              </p>
+
+              <div className="tvk-hero-in tvk-delay-3 mt-8 flex flex-wrap items-center gap-3.5">
+                <button
+                  type="button"
+                  onClick={() => scrollToSection('#introduction')}
+                  className="tvk-btn-sheen group inline-flex items-center gap-2 rounded-md bg-[#C8102E] px-6 py-3.5 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#990D23] hover:shadow-md"
+                >
+                  <span>{isTamil ? 'கழகம் பற்றி அறிக' : 'Read Our Vision'}</span>
+                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    onNavigate ? onNavigate('gallery') : scrollToSection('#gallery')
+                  }
+                  className="inline-flex items-center gap-2 rounded-md border border-neutral-300 bg-white px-6 py-3.5 text-sm font-bold text-neutral-900 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C8102E] hover:text-[#C8102E]"
+                >
+                  <span>{isTamil ? 'புகைப்படத் தொகுப்பு' : 'Photo Gallery'}</span>
+                </button>
+              </div>
+
+              {/* Clean Pure-White Stats Strip Resting Sharply Above the Waving Flag */}
+              <div className="tvk-hero-in tvk-delay-4 mt-10 grid max-w-xl grid-cols-3 gap-4 rounded-xl border border-neutral-200 bg-white px-5 py-4 shadow-md sm:gap-6 sm:px-6">
+                <div>
+                  <p className="font-display text-lg font-extrabold text-neutral-900 sm:text-2xl">
+                    {isTamil ? 'பிப் 2024' : 'Feb 2024'}
+                  </p>
+                  <p className="font-tamil mt-0.5 text-xs text-neutral-500">
+                    {isTamil ? 'கழகம் தொடக்கம்' : 'Founded'}
+                  </p>
+                </div>
+                <div className="border-l border-neutral-200 pl-4 sm:pl-6">
+                  <p className="font-display text-lg font-extrabold text-neutral-900 sm:text-2xl">
+                    {districtCount}
+                  </p>
+                  <p className="font-tamil mt-0.5 text-xs text-neutral-500">
+                    {isTamil ? 'மாவட்டப் பணிகள்' : 'Districts Active'}
+                  </p>
+                </div>
+                <div className="border-l border-neutral-200 pl-4 sm:pl-6">
+                  <p className="font-tamil text-base font-extrabold text-[#C8102E] sm:text-xl">
+                    {isTamil ? 'சமத்துவம்' : 'Equality'}
+                  </p>
+                  <p className="font-tamil mt-0.5 text-xs text-neutral-500">
+                    {isTamil ? 'பிறப்பொக்கும் எல்லா உயிர்க்கும்' : 'Core Principle'}
+                  </p>
+                </div>
+              </div>
             </div>
 
-            <div className="relative overflow-hidden rounded-3xl border-2 border-[#FFD600] bg-white p-2.5 shadow-[0_28px_70px_rgba(139,0,0,0.25)]">
-              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl bg-[#FFFDF8]">
-                <img
-                  src={BRAND.leaderImageUrl}
-                  alt="Tamilaga Vettri Kazhagam Leader Portrait"
-                  className="h-full w-full object-cover object-top"
-                />
-                <div
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#8B0000]/85 via-[#8B0000]/25 to-transparent"
+            {/* Right Column — Cutout Portrait with Animated Kinetic Sunrise Rays & Rising TVK Star Sparks Behind Him */}
+            <div className="tvk-hero-in tvk-delay-2 relative flex items-end justify-center lg:col-span-6 lg:justify-end xl:col-span-5">
+              <div className="relative flex w-full max-w-[430px] items-end justify-center lg:max-w-[500px]">
+                {/* Crisp Animated Vector Sunrise Rays Behind Vijay's Shoulders & Raised Fist (Zero Circle, Zero Blur, Pure White Backdrop) */}
+                <svg
+                  viewBox="0 0 480 480"
+                  className="pointer-events-none absolute bottom-12 left-1/2 z-0 w-full -translate-x-1/2"
                   aria-hidden="true"
-                />
-                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
-                  <span className="rounded-full border border-[#FFD600] bg-white/95 px-3.5 py-1 font-display text-[10px] font-black uppercase tracking-[0.18em] text-[#8B0000] shadow">
-                    {isTamil ? 'அதிகாரப்பூர்வ போஸ்டர்' : 'TVK OFFICIAL POSTER'}
-                  </span>
-                  <span className="h-3 w-3 rounded-full bg-[#FFD600] shadow-[0_0_12px_#FFD600]" />
+                >
+                  <g className="tvk-ray-breathe">
+                    <line x1="240" y1="260" x2="240" y2="34" stroke="#FACC15" strokeWidth="3" strokeLinecap="round" opacity="0.7" />
+                    <line x1="240" y1="260" x2="148" y2="54" stroke="#C8102E" strokeWidth="2" strokeLinecap="round" opacity="0.4" />
+                    <line x1="240" y1="260" x2="332" y2="54" stroke="#C8102E" strokeWidth="2" strokeLinecap="round" opacity="0.4" />
+                    <line x1="240" y1="260" x2="72" y2="112" stroke="#FACC15" strokeWidth="2.5" strokeLinecap="round" opacity="0.65" />
+                    <line x1="240" y1="260" x2="408" y2="112" stroke="#FACC15" strokeWidth="2.5" strokeLinecap="round" opacity="0.65" />
+                    <line x1="240" y1="260" x2="36" y2="196" stroke="#C8102E" strokeWidth="2" strokeLinecap="round" opacity="0.35" />
+                    <line x1="240" y1="260" x2="444" y2="196" stroke="#C8102E" strokeWidth="2" strokeLinecap="round" opacity="0.35" />
+                    <line x1="240" y1="260" x2="192" y2="40" stroke="#FACC15" strokeWidth="2" strokeLinecap="round" opacity="0.55" />
+                    <line x1="240" y1="260" x2="288" y2="40" stroke="#FACC15" strokeWidth="2" strokeLinecap="round" opacity="0.55" />
+                    <line x1="240" y1="260" x2="108" y2="78" stroke="#FACC15" strokeWidth="2" strokeLinecap="round" opacity="0.5" />
+                    <line x1="240" y1="260" x2="372" y2="78" stroke="#FACC15" strokeWidth="2" strokeLinecap="round" opacity="0.5" />
+                  </g>
+                </svg>
+
+                {/* Rising Crimson & Golden TVK Stars and Sparks Floating Up Behind Vijay */}
+                <div
+                  className="pointer-events-none absolute inset-0 z-[2] overflow-hidden"
+                  aria-hidden="true"
+                >
+                  {HERO_SPARKS.map((spark, idx) => (
+                    <span
+                      key={idx}
+                      className="tvk-spark-rise absolute"
+                      style={{
+                        left: spark.x,
+                        bottom: spark.bottom,
+                        '--spark-dur': spark.dur,
+                        '--spark-delay': spark.delay,
+                      }}
+                    >
+                      {spark.shape === 'star' ? (
+                        <svg
+                          width={spark.size}
+                          height={spark.size}
+                          viewBox="0 0 24 24"
+                          fill={spark.color}
+                        >
+                          <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z" />
+                        </svg>
+                      ) : (
+                        <svg
+                          width={spark.size}
+                          height={spark.size}
+                          viewBox="0 0 16 16"
+                          fill={spark.color}
+                        >
+                          <rect x="8" y="1" width="8" height="8" rx="1.5" transform="rotate(45 8 1)" />
+                        </svg>
+                      )}
+                    </span>
+                  ))}
                 </div>
+
+                {/* Background-Removed Transparent PNG Cutout Anchored Cleanly Above the Waving Flag */}
+                <img
+                  src={BRAND.heroCutoutUrl}
+                  alt={isTamil ? BRAND.tamilName : BRAND.fullName}
+                  className="relative z-10 block h-auto w-[92%] max-w-[450px] select-none drop-shadow-[0_14px_24px_rgba(17,24,39,0.18)]"
+                />
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="absolute inset-x-0 bottom-0 z-20 overflow-hidden border-t-2 border-[#FFD600] bg-tvk-red-gradient py-2.5 text-white shadow-[0_-6px_24px_rgba(139,0,0,0.2)]">
-        <div className="animate-marquee flex items-center gap-8 whitespace-nowrap">
-          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((text, idx) => (
-            <span
-              key={idx}
-              className={`font-tamil text-xs font-extrabold tracking-[0.2em] sm:text-sm ${
-                text === '•' ? 'text-[#FFD600]' : 'text-white'
-              }`}
-            >
-              {text}
-            </span>
-          ))}
+      {/* Crisp Full-Width Crimson Ticker Strip Directly Below the Waving Flag */}
+      <div className="tvk-marquee-wrap relative z-20 border-t-2 border-[#FACC15] bg-[#C8102E] py-3.5 text-white">
+        <div className="tvk-marquee-track items-center gap-8 font-tamil text-xs font-bold tracking-wide sm:text-sm">
+          {[...tickerItems, ...tickerItems, ...tickerItems, ...tickerItems].map(
+            (text, idx) => (
+              <span key={idx} className="inline-flex items-center gap-8 whitespace-nowrap">
+                <span>{text}</span>
+                <span className="text-[#FACC15]" aria-hidden="true">
+                  ★
+                </span>
+              </span>
+            )
+          )}
         </div>
       </div>
     </section>
