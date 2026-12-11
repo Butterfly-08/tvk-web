@@ -99,7 +99,7 @@ export default function Gallery() {
   return (
     <section
       id="gallery"
-      className="border-t border-neutral-200 bg-white py-14 sm:py-20"
+      className="overflow-x-clip border-t border-neutral-200 bg-white py-12 sm:py-20"
     >
       <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10 xl:px-12">
         {/* Section Heading & Filter Tabs */}
@@ -139,8 +139,8 @@ export default function Gallery() {
         {/* Featured Exhibition Spotlight (Shown in All Posters View) */}
         {activeFilter === 'All' && featuredItem && (
           <Reveal variant="up" delay={80}>
-            <div className="mt-8 grid grid-cols-1 items-center gap-8 rounded-2xl border border-neutral-200 bg-white p-6 sm:p-8 lg:grid-cols-12">
-              <div className="lg:col-span-5">
+            <div className="mt-8 grid grid-cols-1 items-center gap-8 rounded-2xl border border-neutral-200 bg-white p-5 sm:p-8 lg:grid-cols-12">
+              <div className="px-2.5 sm:px-0 lg:col-span-5">
                 <div className="group relative mx-auto max-w-[340px]">
                   <div
                     className="pointer-events-none absolute -left-2.5 -top-2.5 h-16 w-16 rounded-tl-2xl border-l-4 border-t-4 border-[#C8102E]"

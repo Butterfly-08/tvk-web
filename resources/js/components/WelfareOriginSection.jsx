@@ -9,12 +9,12 @@ export default function WelfareOriginSection() {
   return (
     <section
       id="welfare-origin"
-      className="border-t border-neutral-200 bg-white py-14 sm:py-20"
+      className="overflow-x-clip border-t border-neutral-200 bg-white py-12 sm:py-20"
     >
       <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10 xl:px-12">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-14">
           {/* Left: Classic 1992 Welfare Association Photo (100% Full Uncropped) */}
-          <Reveal variant="left" className="lg:col-span-5">
+          <Reveal variant="left" className="px-2 sm:px-0 lg:col-span-5">
             <div className="group relative mx-auto max-w-md lg:max-w-lg">
               <div
                 className="pointer-events-none absolute -left-2.5 -top-2.5 h-16 w-16 rounded-tl-2xl border-l-4 border-t-4 border-[#C8102E] transition-transform duration-300 group-hover:-translate-x-1 group-hover:-translate-y-1"
@@ -41,31 +41,31 @@ export default function WelfareOriginSection() {
               {isTamil ? WELFARE_ORIGIN.eyebrowTa : WELFARE_ORIGIN.eyebrowEn}
             </p>
 
-            <h2 className="font-display mt-2 text-3xl font-black leading-[1.12] tracking-tight text-[#990D23] sm:text-4xl lg:text-5xl">
+            <h2 className="font-display mt-2 text-2xl font-black leading-[1.15] tracking-tight text-[#990D23] sm:text-4xl lg:text-5xl">
               {isTamil ? WELFARE_ORIGIN.headingTa : WELFARE_ORIGIN.headingEn}
             </h2>
 
-            <p className="font-tamil mt-5 max-w-2xl text-base leading-relaxed text-neutral-700 sm:text-lg">
+            <p className="font-tamil mt-4 max-w-2xl text-sm leading-relaxed text-neutral-700 sm:mt-5 sm:text-lg">
               {isTamil ? WELFARE_ORIGIN.storyTa : WELFARE_ORIGIN.storyEn}
             </p>
 
-            <p className="font-tamil mt-4 inline-block rounded-md border-l-4 border-[#C8102E] bg-neutral-50 px-4 py-2 text-sm font-extrabold text-neutral-900 sm:text-base">
+            <p className="font-tamil mt-4 inline-block rounded-md border-l-4 border-[#C8102E] bg-neutral-50 px-3.5 py-2 text-sm font-extrabold text-neutral-900 sm:px-4 sm:text-base">
               {isTamil ? WELFARE_ORIGIN.mottoTa : WELFARE_ORIGIN.mottoEn}
             </p>
 
             {/* Iconic Bold Golden 1992 Display + Movement Evolution Strip */}
-            <div className="mt-8 flex flex-col gap-6 border-t border-neutral-200 pt-6 sm:flex-row sm:items-end sm:justify-between">
+            <div className="mt-7 flex flex-col gap-5 border-t border-neutral-200 pt-6 sm:mt-8 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
               <div
-                className="font-display select-none text-7xl font-black leading-none tracking-tight text-[#FACC15] sm:text-8xl lg:text-[7.25rem]"
+                className="font-display select-none text-6xl font-black leading-none tracking-tight text-[#FACC15] sm:text-8xl lg:text-[7.25rem]"
                 style={{ WebkitTextStroke: '1px rgba(202, 138, 4, 0.25)' }}
               >
                 {WELFARE_ORIGIN.year}
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 pb-1">
+              <div className="grid grid-cols-1 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3 sm:pb-1">
                 {evolution.map((step, idx) => (
                   <div key={step.year} className="flex items-center gap-3">
-                    <div className="rounded-lg border border-neutral-200 bg-white px-3 py-2">
+                    <div className="w-full rounded-lg border border-neutral-200 bg-white px-3 py-2 sm:w-auto">
                       <span className="block font-display text-xs font-black text-[#C8102E]">
                         {step.year}
                       </span>
@@ -74,7 +74,7 @@ export default function WelfareOriginSection() {
                       </span>
                     </div>
                     {idx < evolution.length - 1 && (
-                      <span className="font-bold text-neutral-400" aria-hidden="true">
+                      <span className="hidden font-bold text-neutral-400 sm:inline" aria-hidden="true">
                         →
                       </span>
                     )}

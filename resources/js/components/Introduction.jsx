@@ -12,11 +12,11 @@ export default function Introduction() {
   return (
     <section
       id="introduction"
-      className="border-t border-neutral-200 bg-white py-14 sm:py-20"
+      className="overflow-x-clip border-t border-neutral-200 bg-white py-12 sm:py-20"
     >
-      <div className="mx-auto grid w-full max-w-[1600px] grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-10 xl:px-12">
+      <div className="mx-auto grid w-full max-w-[1600px] grid-cols-1 items-center gap-8 px-4 sm:gap-10 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-10 xl:px-12">
         {/* Staggered Two-Poster Editorial Diptych — 100% Full Uncropped + Smooth Glide */}
-        <div className="grid grid-cols-2 items-start gap-4 sm:gap-5 lg:col-span-6">
+        <div className="grid grid-cols-2 items-start gap-3 sm:gap-5 lg:col-span-6">
           <Reveal variant="left">
             <figure className="overflow-hidden rounded-2xl border border-neutral-200 bg-white p-2 shadow-md shadow-neutral-900/5 transition-transform duration-300 hover:-translate-y-1.5">
               <div className="mb-2 h-1 w-12 rounded-full bg-[#C8102E]" aria-hidden="true" />

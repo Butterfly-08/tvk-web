@@ -12,10 +12,10 @@ export default function QuoteSection() {
   return (
     <section
       id="quote"
-      className="border-t border-neutral-200 bg-white py-14 sm:py-20"
+      className="overflow-x-clip border-t border-neutral-200 bg-white py-12 sm:py-20"
     >
       <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10 xl:px-12">
-        <Reveal variant="scale" className="mx-auto max-w-5xl">
+        <Reveal variant="scale" className="mx-auto max-w-5xl pr-2.5 pb-2.5 sm:pr-0 sm:pb-0">
           <div className="group relative">
             {/* Crisp Offset Golden Accent Frame Behind Card (Zero Muddy Blur) */}
             <div
@@ -47,22 +47,22 @@ export default function QuoteSection() {
                 <path d="M18.5 64C7.5 64 0 55.8 0 43.2 0 25.5 13.5 9.8 31.8 0l5.4 8.8C25.4 15.6 18.8 24.4 17.5 34.4c1.4-.4 3-.6 4.6-.6 8.5 0 15.2 6.5 15.2 15C37.3 57.5 29.5 64 18.5 64zm42.7 0c-11 0-18.5-8.2-18.5-20.8C42.7 25.5 56.2 9.8 74.5 0l5.4 8.8C68.1 15.6 61.5 24.4 60.2 34.4c1.4-.4 3-.6 4.6-.6 8.5 0 15.2 6.5 15.2 15C80 57.5 72.2 64 61.2 64z" />
               </svg>
 
-              <div className="relative z-10 px-6 py-12 text-center sm:px-14 sm:py-16">
+              <div className="relative z-10 px-5 py-9 text-center sm:px-14 sm:py-16">
                 {/* Core Principle Pill Badge */}
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#C8102E]/25 bg-white px-4 py-1.5 shadow-sm">
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#C8102E]/25 bg-white px-3.5 py-1.5 shadow-sm sm:px-4">
                   <span className="h-2 w-2 rounded-full bg-[#C8102E]" aria-hidden="true" />
-                  <span className="font-tamil text-xs font-extrabold uppercase tracking-[0.2em] text-[#C8102E]">
+                  <span className="font-tamil text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#C8102E] sm:text-xs sm:tracking-[0.2em]">
                     {isTamil ? QUOTE_CONTENT.labelTa : QUOTE_CONTENT.labelEn}
                   </span>
                   <span className="h-2 w-2 rounded-full bg-[#FACC15]" aria-hidden="true" />
                 </div>
 
                 {/* Highlighted Bilingual Statement */}
-                <blockquote className="font-tamil mx-auto mt-7 max-w-4xl text-2xl font-black leading-[1.45] tracking-tight text-neutral-900 sm:text-4xl sm:leading-[1.4]">
+                <blockquote className="font-tamil mx-auto mt-6 max-w-4xl text-xl font-black leading-[1.55] tracking-tight text-neutral-900 sm:mt-7 sm:text-4xl sm:leading-[1.4]">
                   {isTamil ? (
                     <>
                       “
-                      <span className="inline-block rounded-lg bg-[#FACC15] px-3 py-0.5 text-neutral-900">
+                      <span className="inline rounded-md bg-[#FACC15] px-2 py-0.5 text-neutral-900 box-decoration-clone sm:px-3">
                         பிறப்பொக்கும் எல்லா உயிர்க்கும்
                       </span>{' '}
                       — ஒற்றுமையும் உழைப்பும் இணையும் போது,{' '}
@@ -74,7 +74,7 @@ export default function QuoteSection() {
                   ) : (
                     <>
                       “
-                      <span className="inline-block rounded-lg bg-[#FACC15] px-3 py-0.5 text-neutral-900">
+                      <span className="inline rounded-md bg-[#FACC15] px-2 py-0.5 text-neutral-900 box-decoration-clone sm:px-3">
                         All lives are equal by birth
                       </span>{' '}
                       — when unity and honest effort come together,{' '}

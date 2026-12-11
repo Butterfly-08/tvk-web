@@ -33,6 +33,15 @@ export default function Header({ activePage = 'home', onNavigate, onOpenDownload
     };
   }, [activePage]);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [mobileOpen]);
+
   const handleNavClick = (e, link) => {
     e.preventDefault();
     setMobileOpen(false);
@@ -53,31 +62,31 @@ export default function Header({ activePage = 'home', onNavigate, onOpenDownload
         />
       </div>
 
-      <div className="mx-auto flex h-16 w-full max-w-[1600px] items-center justify-between px-4 sm:px-6 lg:px-10 xl:px-12">
+      <div className="mx-auto flex h-16 w-full max-w-[1600px] items-center justify-between gap-2 px-3 sm:px-6 lg:px-10 xl:px-12">
         {/* Brand Identity with Uploaded Circular TVK Logo */}
         <a
           href="/"
           onClick={(e) => handleNavClick(e, { id: 'home' })}
-          className="group flex items-center gap-3 focus-visible:outline-[#C8102E]"
+          className="group flex min-w-0 flex-1 items-center gap-2 sm:flex-none sm:gap-3 focus-visible:outline-[#C8102E]"
           aria-label="TVK Home"
         >
           <img
             src={BRAND.logoUrl}
             alt="TVK Logo"
-            className="h-11 w-11 rounded-full border border-neutral-200 bg-white object-contain shadow-sm transition-transform duration-300 group-hover:scale-105 group-hover:rotate-6"
+            className="h-9 w-9 shrink-0 rounded-full border border-neutral-200 bg-white object-contain shadow-sm transition-transform duration-300 group-hover:scale-105 group-hover:rotate-6 sm:h-11 sm:w-11"
           />
-          <div className="flex flex-col leading-tight">
-            <span className="font-display text-sm font-extrabold tracking-tight text-neutral-900 sm:text-[15px]">
+          <div className="flex min-w-0 flex-col leading-tight">
+            <span className="truncate font-display text-xs font-extrabold tracking-tight text-neutral-900 sm:text-[15px]">
               {isTamil ? BRAND.tamilName : BRAND.fullName}
             </span>
-            <span className="font-tamil text-[11px] font-medium text-neutral-500">
+            <span className="truncate font-tamil text-[10px] font-medium text-neutral-500 sm:text-[11px]">
               {isTamil ? BRAND.mottoTamil : BRAND.mottoEnglish}
             </span>
           </div>
         </a>
 
         {/* Desktop Nav (Common Menu Words Always in English) + Language Toggle + Download */}
-        <div className="flex items-center gap-3 lg:gap-6">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3 lg:gap-6">
           <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary Navigation">
             {NAV_LINKS.map((link) => {
               const isActive = activePage === link.id;
@@ -112,7 +121,7 @@ export default function Header({ activePage = 'home', onNavigate, onOpenDownload
             <button
               type="button"
               onClick={() => setLang('en')}
-              className={`rounded px-2.5 py-1 text-xs font-semibold transition-colors ${
+              className={`rounded px-2 py-1 text-[11px] font-semibold transition-colors sm:px-2.5 sm:text-xs ${
                 lang === 'en'
                   ? 'bg-[#C8102E] text-white'
                   : 'text-neutral-600 hover:text-neutral-900'
@@ -123,7 +132,7 @@ export default function Header({ activePage = 'home', onNavigate, onOpenDownload
             <button
               type="button"
               onClick={() => setLang('ta')}
-              className={`rounded px-2.5 py-1 font-tamil text-xs font-semibold transition-colors ${
+              className={`rounded px-2 py-1 font-tamil text-[11px] font-semibold transition-colors sm:px-2.5 sm:text-xs ${
                 lang === 'ta'
                   ? 'bg-[#C8102E] text-white'
                   : 'text-neutral-600 hover:text-neutral-900'
@@ -158,7 +167,7 @@ export default function Header({ activePage = 'home', onNavigate, onOpenDownload
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="tvk-modal-in border-t border-neutral-200 bg-white px-4 py-4 lg:hidden">
+        <div className="tvk-modal-in max-h-[calc(100vh-4.25rem)] overflow-y-auto border-t border-neutral-200 bg-white px-4 py-4 shadow-lg lg:hidden">
           <nav className="flex flex-col gap-1" aria-label="Mobile Navigation">
             {NAV_LINKS.map((link) => {
               const isActive = activePage === link.id;
@@ -167,7 +176,7 @@ export default function Header({ activePage = 'home', onNavigate, onOpenDownload
                   key={link.id}
                   href={link.path}
                   onClick={(e) => handleNavClick(e, link)}
-                  className={`rounded-md px-3 py-2.5 text-sm font-semibold ${
+                  className={`rounded-lg px-3.5 py-3 text-base font-semibold ${
                     isActive
                       ? 'bg-neutral-100 text-[#C8102E]'
                       : 'text-neutral-800 hover:bg-neutral-50'
@@ -183,9 +192,9 @@ export default function Header({ activePage = 'home', onNavigate, onOpenDownload
                 setMobileOpen(false);
                 if (onOpenDownload) onOpenDownload();
               }}
-              className="mt-2 inline-flex items-center justify-center gap-2 rounded-md bg-[#FACC15] px-4 py-2.5 text-xs font-bold text-neutral-900"
+              className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-[#FACC15] px-4 py-3 text-sm font-bold text-neutral-900"
             >
-              <Download className="h-3.5 w-3.5" />
+              <Download className="h-4 w-4" />
               <span>Download</span>
             </button>
           </nav>

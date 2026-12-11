@@ -40,7 +40,7 @@ export default function Blog() {
   return (
     <section
       id="blog"
-      className="border-t border-neutral-200 bg-white py-14 sm:py-20"
+      className="overflow-x-clip border-t border-neutral-200 bg-white py-12 sm:py-20"
     >
       <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10 xl:px-12">
         {/* Header & Category Filter */}
@@ -80,8 +80,8 @@ export default function Blog() {
         {/* Featured Story — Full Uncropped Magazine-Cover Mount */}
         {activeCategory === 'All' && featuredPost && (
           <Reveal variant="up" delay={80}>
-            <div className="mt-10 grid grid-cols-1 items-center gap-8 rounded-2xl border border-neutral-200 bg-white p-6 sm:p-8 lg:grid-cols-12">
-              <div className="lg:col-span-4">
+            <div className="mt-8 grid grid-cols-1 items-center gap-8 rounded-2xl border border-neutral-200 bg-white p-5 sm:mt-10 sm:p-8 lg:grid-cols-12">
+              <div className="pr-2.5 pb-2.5 sm:pr-0 sm:pb-0 lg:col-span-4">
                 <div className="group relative mx-auto max-w-[300px]">
                   <div
                     className="pointer-events-none absolute inset-0 translate-x-2.5 translate-y-2.5 rounded-2xl border-2 border-[#C8102E] transition-transform duration-300 group-hover:translate-x-3.5 group-hover:translate-y-3.5"

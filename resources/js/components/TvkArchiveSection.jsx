@@ -58,7 +58,7 @@ export default function TvkArchiveSection() {
   return (
     <section
       id="manifesto-archive"
-      className="border-t border-neutral-200 bg-white py-14 sm:py-20"
+      className="overflow-x-clip border-t border-neutral-200 bg-white py-12 sm:py-20"
     >
       <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10 xl:px-12">
         {/* Section Heading */}
@@ -80,8 +80,8 @@ export default function TvkArchiveSection() {
               </p>
             </div>
 
-            {/* Clean Interactive Tabs */}
-            <div className="flex flex-wrap gap-2">
+            {/* Clean Interactive Tabs — 2x2 Grid on Mobile, Inline on Desktop */}
+            <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
               {TABS.map((tab) => {
                 const Icon = tab.icon;
                 const isActive = activeTab === tab.id;
@@ -90,14 +90,14 @@ export default function TvkArchiveSection() {
                     key={tab.id}
                     type="button"
                     onClick={() => setActiveTab(tab.id)}
-                    className={`inline-flex items-center gap-2 rounded-lg px-4 py-2.5 font-tamil text-xs font-bold transition-all duration-200 sm:text-sm ${
+                    className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2.5 font-tamil text-xs font-bold transition-all duration-200 sm:justify-start sm:gap-2 sm:px-4 sm:text-sm ${
                       isActive
                         ? 'bg-[#C8102E] text-white shadow-sm'
                         : 'border border-neutral-200 bg-white text-neutral-700 hover:border-[#C8102E] hover:text-[#C8102E]'
                     }`}
                   >
                     <Icon className="h-4 w-4 shrink-0" />
-                    <span>{isTamil ? tab.ta : tab.en}</span>
+                    <span className="truncate">{isTamil ? tab.ta : tab.en}</span>
                   </button>
                 );
               })}
@@ -107,10 +107,32 @@ export default function TvkArchiveSection() {
 
         {/* ===================== TAB 1: 12-CHAPTER POLICY MANIFESTO ===================== */}
         {activeTab === 'manifesto' && (
-          <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
-            {/* Chapter Selector Sidebar */}
-            <div className="lg:col-span-4">
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-1">
+          <div className="mt-8 grid grid-cols-1 gap-6 sm:mt-10 lg:grid-cols-12 lg:gap-8">
+            {/* Mobile Compact Chapter Picker (Shows Content Immediately Without Scrolling 12 Buttons) */}
+            <div className="lg:hidden">
+              <label
+                htmlFor="mobile-chapter-select"
+                className="font-tamil mb-1.5 block text-xs font-bold text-neutral-600"
+              >
+                {isTamil ? 'அத்தியாயத்தைத் தேர்ந்தெடுக்கவும்:' : 'Select Policy Chapter:'}
+              </label>
+              <select
+                id="mobile-chapter-select"
+                value={activeChapter.id}
+                onChange={(e) => setActiveChapterId(e.target.value)}
+                className="w-full rounded-xl border-2 border-[#C8102E] bg-white px-3.5 py-3 font-tamil text-sm font-bold text-neutral-900 focus:outline-none"
+              >
+                {POLICY_MANIFESTO.map((chapter) => (
+                  <option key={chapter.id} value={chapter.id}>
+                    {chapter.chapterNo}. {isTamil ? chapter.titleTa : chapter.titleEn}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* Desktop Chapter Selector Sidebar */}
+            <div className="hidden lg:col-span-4 lg:block">
+              <div className="grid grid-cols-1 gap-2">
                 {POLICY_MANIFESTO.map((chapter) => {
                   const isSelected = chapter.id === activeChapter.id;
                   return (
@@ -153,7 +175,7 @@ export default function TvkArchiveSection() {
             <div className="lg:col-span-8">
               <article
                 key={activeChapter.id}
-                className="tvk-modal-in rounded-2xl border border-neutral-200 bg-white p-6 sm:p-9"
+                className="tvk-modal-in rounded-2xl border border-neutral-200 bg-white p-5 sm:p-9"
               >
                 <div className="flex flex-wrap items-center gap-3">
                   <span className="rounded bg-[#FACC15] px-2.5 py-0.5 font-tamil text-xs font-bold text-neutral-900">
@@ -210,8 +232,9 @@ export default function TvkArchiveSection() {
 
         {/* ===================== TAB 2: 5 GUIDING LEADERS ===================== */}
         {activeTab === 'leaders' && (
-          <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
-            <div className="flex flex-col gap-3 lg:col-span-4">
+          <div className="mt-8 grid grid-cols-1 gap-6 sm:mt-10 lg:grid-cols-12 lg:gap-8">
+            {/* Mobile Horizontal Leader Selector + Desktop Sidebar */}
+            <div className="flex gap-2.5 overflow-x-auto pb-2 lg:col-span-4 lg:flex-col lg:gap-3 lg:overflow-visible lg:pb-0">
               {GUIDING_LEADERS.map((leader) => {
                 const isSelected = leader.id === activeLeader.id;
                 return (
@@ -219,7 +242,7 @@ export default function TvkArchiveSection() {
                     key={leader.id}
                     type="button"
                     onClick={() => setActiveLeaderId(leader.id)}
-                    className={`rounded-xl border p-4 text-left transition-all duration-150 ${
+                    className={`w-[220px] shrink-0 rounded-xl border p-3.5 text-left transition-all duration-150 sm:p-4 lg:w-full ${
                       isSelected
                         ? 'border-[#C8102E] bg-[#C8102E] text-white shadow-sm'
                         : 'border-neutral-200 bg-white text-neutral-900 hover:border-[#C8102E]'

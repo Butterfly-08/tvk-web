@@ -32,12 +32,12 @@ export default function FlagShowcase() {
   return (
     <section
       id="flag-showcase"
-      className="border-t border-neutral-200 bg-white py-14 sm:py-20"
+      className="overflow-x-clip border-t border-neutral-200 bg-white py-12 sm:py-20"
     >
       <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10 xl:px-12">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
           {/* Full Uncropped Flag Poster in Creative Offset Gallery Frame */}
-          <Reveal variant="left" className="lg:col-span-5">
+          <Reveal variant="left" className="pr-3 pb-3 sm:pr-0 sm:pb-0 lg:col-span-5">
             <div className="group relative mx-auto max-w-md">
               <div
                 className="pointer-events-none absolute inset-0 translate-x-3 translate-y-3 rounded-2xl border-2 border-[#FACC15] transition-transform duration-300 group-hover:translate-x-4 group-hover:translate-y-4"

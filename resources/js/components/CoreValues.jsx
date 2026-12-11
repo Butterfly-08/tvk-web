@@ -8,7 +8,7 @@ export default function CoreValues() {
   return (
     <section
       id="values"
-      className="border-t border-neutral-200 bg-white py-14 sm:py-20"
+      className="overflow-x-clip border-t border-neutral-200 bg-white py-12 sm:py-20"
     >
       <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10 xl:px-12">
         <Reveal variant="up" className="max-w-2xl">

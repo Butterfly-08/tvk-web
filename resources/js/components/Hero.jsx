@@ -62,7 +62,7 @@ export default function Hero({ onNavigate }) {
       <div className="relative bg-white">
         {/* Sleeker, Softer-Density Waving TVK Flag (Red - Yellow - Red) Across Full Width */}
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[155px] overflow-hidden opacity-[0.76] sm:h-[185px] lg:h-[215px]"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[125px] overflow-hidden opacity-[0.76] sm:h-[185px] lg:h-[215px]"
           aria-hidden="true"
         >
           {/* Primary Seamless Waving Red - Yellow - Red Flag Ribbon */}
@@ -107,23 +107,23 @@ export default function Hero({ onNavigate }) {
 
         {/* Hero Foreground Content */}
         <div className="relative z-10 mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10 xl:px-12">
-          <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-6">
+          <div className="grid grid-cols-1 items-end gap-4 sm:gap-8 lg:grid-cols-12 lg:gap-6">
             {/* Left Editorial Column */}
-            <div className="pt-8 pb-10 sm:pt-12 sm:pb-12 lg:col-span-6 lg:pt-14 lg:pb-14 xl:col-span-7">
-              <div className="tvk-hero-in inline-flex items-center gap-2.5 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 shadow-sm">
+            <div className="pt-6 pb-2 sm:pt-12 sm:pb-6 lg:col-span-6 lg:pt-14 lg:pb-14 xl:col-span-7">
+              <div className="tvk-hero-in inline-flex max-w-full items-center gap-2 rounded-xl border border-neutral-200 bg-white px-3 py-1.5 shadow-sm sm:rounded-full sm:gap-2.5 sm:px-3.5">
                 <img
                   src={BRAND.logoUrl}
                   alt="TVK Emblem"
-                  className="h-5 w-5 rounded-full object-contain"
+                  className="h-5 w-5 shrink-0 rounded-full object-contain"
                 />
-                <span className="font-tamil text-xs font-bold text-[#C8102E]">
+                <span className="font-tamil text-[11px] font-bold leading-snug text-[#C8102E] sm:text-xs">
                   {isTamil
                     ? `${BRAND.tamilName} • ${BRAND.mottoTamil}`
                     : `${BRAND.fullName} — ${BRAND.mottoEnglish}`}
                 </span>
               </div>
 
-              <h1 className="tvk-hero-in tvk-delay-1 font-tamil mt-5 text-4xl font-black leading-[1.08] tracking-tight text-neutral-900 sm:text-5xl lg:text-6xl xl:text-7xl">
+              <h1 className="tvk-hero-in tvk-delay-1 font-tamil mt-4 text-3xl font-black leading-[1.1] tracking-tight text-neutral-900 sm:mt-5 sm:text-5xl lg:text-6xl xl:text-7xl">
                 <span className="block">
                   {isTamil ? BRAND.heroHeadlineTamil1 : BRAND.heroHeadlineEn1}
                 </span>
@@ -133,22 +133,22 @@ export default function Hero({ onNavigate }) {
               </h1>
 
               <div
-                className="tvk-hero-in tvk-delay-2 mt-5 h-1 w-24 tvk-flag-bar rounded-full"
+                className="tvk-hero-in tvk-delay-2 mt-4 h-1 w-20 tvk-flag-bar rounded-full sm:mt-5 sm:w-24"
                 aria-hidden="true"
               />
 
-              <p className="tvk-hero-in tvk-delay-2 font-tamil mt-5 max-w-2xl text-base leading-relaxed text-neutral-700 sm:text-lg">
+              <p className="tvk-hero-in tvk-delay-2 font-tamil mt-4 max-w-2xl text-sm leading-relaxed text-neutral-700 sm:mt-5 sm:text-lg">
                 {isTamil ? BRAND.heroLeadTamil : BRAND.heroLeadEn}
               </p>
 
-              <div className="tvk-hero-in tvk-delay-3 mt-8 flex flex-wrap items-center gap-3.5">
+              <div className="tvk-hero-in tvk-delay-3 mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-3.5">
                 <button
                   type="button"
                   onClick={() => scrollToSection('#introduction')}
-                  className="tvk-btn-sheen group inline-flex items-center gap-2 rounded-md bg-[#C8102E] px-6 py-3.5 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#990D23] hover:shadow-md"
+                  className="tvk-btn-sheen group inline-flex items-center justify-center gap-2 rounded-md bg-[#C8102E] px-4 py-3 text-xs font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#990D23] hover:shadow-md sm:px-6 sm:py-3.5 sm:text-sm"
                 >
                   <span>{isTamil ? 'கழகம் பற்றி அறிக' : 'Read Our Vision'}</span>
-                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+                  <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
                 </button>
 
                 <button
@@ -156,36 +156,36 @@ export default function Hero({ onNavigate }) {
                   onClick={() =>
                     onNavigate ? onNavigate('gallery') : scrollToSection('#gallery')
                   }
-                  className="inline-flex items-center gap-2 rounded-md border border-neutral-300 bg-white px-6 py-3.5 text-sm font-bold text-neutral-900 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C8102E] hover:text-[#C8102E]"
+                  className="inline-flex items-center justify-center gap-2 rounded-md border border-neutral-300 bg-white px-4 py-3 text-xs font-bold text-neutral-900 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C8102E] hover:text-[#C8102E] sm:px-6 sm:py-3.5 sm:text-sm"
                 >
                   <span>{isTamil ? 'புகைப்படத் தொகுப்பு' : 'Photo Gallery'}</span>
                 </button>
               </div>
 
               {/* Clean Pure-White Stats Strip Resting Sharply Above the Waving Flag */}
-              <div className="tvk-hero-in tvk-delay-4 mt-10 grid max-w-xl grid-cols-3 gap-4 rounded-xl border border-neutral-200 bg-white px-5 py-4 shadow-md sm:gap-6 sm:px-6">
-                <div>
-                  <p className="font-display text-lg font-extrabold text-neutral-900 sm:text-2xl">
+              <div className="tvk-hero-in tvk-delay-4 mt-7 grid max-w-xl grid-cols-3 gap-2.5 rounded-xl border border-neutral-200 bg-white px-3.5 py-3.5 shadow-md sm:mt-10 sm:gap-6 sm:px-6 sm:py-4">
+                <div className="min-w-0">
+                  <p className="font-display text-sm font-extrabold text-neutral-900 sm:text-2xl">
                     {isTamil ? 'பிப் 2024' : 'Feb 2024'}
                   </p>
-                  <p className="font-tamil mt-0.5 text-xs text-neutral-500">
-                    {isTamil ? 'கழகம் தொடக்கம்' : 'Founded'}
+                  <p className="font-tamil mt-0.5 text-[10px] leading-snug text-neutral-500 sm:text-xs">
+                    {isTamil ? 'தொடக்கம்' : 'Founded'}
                   </p>
                 </div>
-                <div className="border-l border-neutral-200 pl-4 sm:pl-6">
-                  <p className="font-display text-lg font-extrabold text-neutral-900 sm:text-2xl">
+                <div className="min-w-0 border-l border-neutral-200 pl-2.5 sm:pl-6">
+                  <p className="font-display text-sm font-extrabold text-neutral-900 sm:text-2xl">
                     {districtCount}
                   </p>
-                  <p className="font-tamil mt-0.5 text-xs text-neutral-500">
-                    {isTamil ? 'மாவட்டப் பணிகள்' : 'Districts Active'}
+                  <p className="font-tamil mt-0.5 text-[10px] leading-snug text-neutral-500 sm:text-xs">
+                    {isTamil ? 'மாவட்டங்கள்' : 'Districts Active'}
                   </p>
                 </div>
-                <div className="border-l border-neutral-200 pl-4 sm:pl-6">
-                  <p className="font-tamil text-base font-extrabold text-[#C8102E] sm:text-xl">
+                <div className="min-w-0 border-l border-neutral-200 pl-2.5 sm:pl-6">
+                  <p className="font-tamil text-sm font-extrabold text-[#C8102E] sm:text-xl">
                     {isTamil ? 'சமத்துவம்' : 'Equality'}
                   </p>
-                  <p className="font-tamil mt-0.5 text-xs text-neutral-500">
-                    {isTamil ? 'பிறப்பொக்கும் எல்லா உயிர்க்கும்' : 'Core Principle'}
+                  <p className="font-tamil mt-0.5 text-[10px] leading-snug text-neutral-500 sm:text-xs">
+                    {isTamil ? 'அடிப்படை அறம்' : 'Core Principle'}
                   </p>
                 </div>
               </div>
@@ -193,7 +193,7 @@ export default function Hero({ onNavigate }) {
 
             {/* Right Column — Cutout Portrait with Animated Kinetic Sunrise Rays & Rising TVK Star Sparks Behind Him */}
             <div className="tvk-hero-in tvk-delay-2 relative flex items-end justify-center lg:col-span-6 lg:justify-end xl:col-span-5">
-              <div className="relative flex w-full max-w-[430px] items-end justify-center lg:max-w-[500px]">
+              <div className="relative flex w-full max-w-[300px] items-end justify-center sm:max-w-[400px] lg:max-w-[500px]">
                 {/* Crisp Animated Vector Sunrise Rays Behind Vijay's Shoulders & Raised Fist (Zero Circle, Zero Blur, Pure White Backdrop) */}
                 <svg
                   viewBox="0 0 480 480"

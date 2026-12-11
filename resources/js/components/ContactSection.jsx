@@ -14,7 +14,7 @@ export default function ContactSection() {
   const { isTamil } = useLanguage();
 
   return (
-    <section id="contact" className="bg-white py-14 sm:py-20">
+    <section id="contact" className="overflow-x-clip bg-white py-12 sm:py-20">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <Reveal variant="up" className="max-w-2xl">
           <div className="mb-4 inline-flex items-center gap-2.5 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 shadow-sm">
