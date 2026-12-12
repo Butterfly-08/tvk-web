@@ -12,7 +12,6 @@ import Blog from './components/Blog';
 import Gallery from './components/Gallery';
 import FinalPoster from './components/FinalPoster';
 import HomeContactForm from './components/HomeContactForm';
-import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import SeoHead from './components/SeoHead';
 import AppDownloadModal from './components/AppDownloadModal';
@@ -91,7 +90,6 @@ export default function App() {
       case 'contact':
         return (
           <div key="contact" className="tvk-modal-in pt-16">
-            <ContactSection />
             <HomeContactForm />
             <FinalPoster onOpenDownload={openDownload} onNavigate={navigateTo} />
           </div>
