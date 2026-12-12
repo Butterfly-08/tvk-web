@@ -5,9 +5,9 @@ import { useLanguage } from '../context/LanguageContext';
 import Reveal from './Reveal';
 
 const MASONRY_COLUMNS = [
-  ['gallery-4', 'gallery-9', 'gallery-2'],
-  ['gallery-3', 'gallery-7', 'gallery-10'],
-  ['gallery-5', 'gallery-8', 'gallery-6'],
+  ['gallery-12', 'gallery-4', 'gallery-15', 'gallery-9', 'gallery-18', 'gallery-2'],
+  ['gallery-11', 'gallery-13', 'gallery-3', 'gallery-19', 'gallery-7', 'gallery-10'],
+  ['gallery-14', 'gallery-5', 'gallery-16', 'gallery-8', 'gallery-17', 'gallery-6'],
 ];
 
 const GALLERY_FILTERS = [

@@ -8,6 +8,11 @@ import galleryVectorImg from '../../assets/images/80e09462610308023a441deb6d266d
 import galleryCadreImg from '../../assets/images/94aa6765991d9252f84b9940e94b7a97.jpg';
 import gallerySpeechImg from '../../assets/images/b0b51eb12242cd4bbc7183b7a7ce943a.jpg';
 import galleryVisionImg from '../../assets/images/e3efacfdbda2cdf784ae36ce2f271f55.jpg';
+import tvkVikravandiImg from '../../assets/images/tvk-vikravandi-conference.jpg';
+import tvkPodiumAddressImg from '../../assets/images/tvk-podium-address.jpg';
+import tvkFamilyMomentImg from '../../assets/images/tvk-family-moment.jpg';
+import tvkParandurVisitImg from '../../assets/images/tvk-parandur-visit.webp';
+import tvkEducationAwardsImg from '../../assets/images/tvk-education-awards.jpg';
 
 /**
  * Extended Long-Form Bilingual Articles (Articles 7–18) for TVK News & Perspectives.
@@ -25,7 +30,7 @@ export const EXTENDED_BLOG_POSTS = [
     readTime: '5 min read',
     tamilReadTime: '5 நிமிட வாசிப்பு',
     featured: false,
-    imageUrl: gallerySpeechImg,
+    imageUrl: tvkVikravandiImg,
     pullQuote:
       'When lakhs of ordinary citizens gather peacefully for clean politics, history itself takes note.',
     tamilPullQuote:
@@ -188,8 +193,8 @@ export const EXTENDED_BLOG_POSTS = [
   },
   {
     id: 'coastal-fishermen-rights',
-    title: 'Safety at Sea: Standing With Tamil Nadu’s Coastal Fishing Communities',
-    tamilTitle: 'கடல் பாதுகாப்பு — தமிழக மீனவ மக்களின் வாழ்வாதாரமும் உரிமையும்',
+    title: 'Coastal Progress: Supporting Tamil Nadu’s Fishing Communities',
+    tamilTitle: 'கடலோர வளர்ச்சி — தமிழக மீனவ மக்களின் பாதுகாப்பும் வாழ்வாதாரமும்',
     category: 'Welfare',
     tamilCategory: 'மக்கள் நலன்',
     date: 'Jan 2026',
@@ -199,33 +204,33 @@ export const EXTENDED_BLOG_POSTS = [
     featured: false,
     imageUrl: galleryFeaturedImg,
     pullQuote:
-      'No fishing family should have to wait on the shore wondering whether their loved ones will return home safely.',
+      'Modern harbours, reliable weather alerts, and cold storage empower every coastal family to thrive safely.',
     tamilPullQuote:
-      'கடலுக்குச் சென்ற உறவுகள் பாதுகாப்பாகத் திரும்புவார்களா என்ற அச்சத்துடன் எந்த மீனவக் குடும்பமும் கரையில் காத்திருக்கக் கூடாது.',
+      'நவீன துறைமுகங்கள், துல்லியமான வானிலை எச்சரிக்கைகள் மற்றும் குளிர்பதன வசதிகள் கடலோரக் குடும்பங்களின் வாழ்வாதாரத்தை உயர்த்தும்.',
     takeaways: [
-      'Pursuing a lasting, respectful resolution to safeguard traditional fishing rights.',
-      'Modernizing harbours, cold-storage plants, and marine weather-alert beacons.',
-      'Fair ban-period relief and coastal erosion barriers from Chennai to Kanyakumari.',
+      'Satellite weather-alert beacons and marine safety training for every boat.',
+      'Modernizing harbours, ice plants, and cold-storage chains for fair catch value.',
+      'Seasonal ban-period support and coastal erosion barriers from Chennai to Kanyakumari.',
     ],
     tamilTakeaways: [
-      'பாரம்பரிய மீன்பிடி உரிமைகளைப் பாதுகாக்க நிரந்தர மற்றும் கண்ணியமான தீர்வு காணுதல்.',
-      'நவீன மீன்பிடித் துறைமுகங்கள், குளிர்பதன ஆலைகள் மற்றும் கடல் வானிலை எச்சரிக்கைக் கருவிகள்.',
-      'சென்னை முதல் கன்னியாகுமரி வரை கடல் அரிப்பு தடுப்பு மற்றும் தடைக்கால நிவாரண உயர்வு.',
+      'அனைத்துப் படகுகளிலும் செயற்கைக்கோள் வானிலை எச்சரிக்கைக் கருவிகள் மற்றும் கடல் பாதுகாப்புப் பயிற்சி.',
+      'நவீன மீன்பிடித் துறைமுகங்கள், ஐஸ் ஆலைகள் மற்றும் குளிர்பதனக் கிடங்குகள்.',
+      'சென்னை முதல் கன்னியாகுமரி வரை கடல் அரிப்புத் தடுப்பு மற்றும் தடைக்கால வாழ்வாதார ஆதரவு.',
     ],
     excerpt:
-      'Why protecting our 1,076 km coastline means securing fishermen’s rights at sea, modern harbours, and resilient coastal housing.',
+      'Why caring for our 1,076 km coastline means investing in marine weather safety, modern harbours, cold chains, and resilient coastal housing.',
     tamilExcerpt:
-      '1,076 கிலோமீட்டர் கடற்கரையில் வாழும் மீனவர்களின் கடல் பாதுகாப்பு, நவீன துறைமுகங்கள் மற்றும் கடல் அரிப்புத் தடுப்பு குறித்த பார்வை.',
+      '1,076 கிலோமீட்டர் கடற்கரையில் வாழும் மீனவர்களின் வானிலை பாதுகாப்பு, நவீன துறைமுகங்கள் மற்றும் கடல் அரிப்புத் தடுப்பு குறித்த பார்வை.',
     content: [
-      'Across Ramanathapuram, Nagapattinam, Pudukkottai, Thoothukudi, Kanyakumari, Cuddalore, and Chennai, fishing communities form the brave frontline of Tamil Nadu’s coastal life.',
-      'Yet fishermen routinely endure detention at sea, confiscated boats that represent a family’s entire life savings, sudden cyclonic surges, and severe coastal erosion that threatens beachfront homes.',
-      'Protecting coastal communities demands sustained diplomatic firmness on traditional fishing rights, full compensation and quick release for damaged or seized vessels, satellite-linked distress beacons on every boat, and modern cold chains so fishermen earn fair value for their catch instead of losing margins to distress sales.',
-      'Safe harbours, cyclone-proof housing, and higher education support for coastal youth will ensure fishing families thrive with dignity.',
+      'Across Ramanathapuram, Nagapattinam, Pudukkottai, Thoothukudi, Kanyakumari, Cuddalore, and Chennai, fishing communities form the hardworking backbone of Tamil Nadu’s coastal life.',
+      'Every season brings unpredictable cyclonic weather, shifting tides, coastal erosion near beachfront homes, and post-harvest losses when ice plants or cold storage are far away.',
+      'Strengthening coastal livelihoods means equipping vessels with satellite weather-alert beacons, upgrading harbour breakwaters and docking areas, building modern cold chains so fisherfolk receive fair value for their catch, and offering timely seasonal assistance.',
+      'Safe harbours, cyclone-resilient housing, and higher education support for coastal youth help fishing families build a secure and prosperous future.',
     ],
     tamilContent: [
-      'இராமநாதபுரம், நாகப்பட்டினம், புதுக்கோட்டை, தூத்துக்குடி, கன்னியாகுமரி, கடலூர் மற்றும் சென்னை கடற்கரையோரங்களில் வாழும் மீனவ மக்கள் தமிழ்நாட்டின் கடல்சார் வாழ்வின் துணிச்சலான முன்னோடிகள்.',
-      'ஆனால் கடலில் தொடரும் கைதுகள், குடும்பத்தின் மொத்த சேமிப்பான படகுகள் பறிமுதல், திடீர் புயல் சீற்றம் மற்றும் வீடுகளை அச்சுறுத்தும் கடல் அரிப்பு ஆகியவை மீனவர்களைத் தொடர்ந்து சோதனைக்கு உள்ளாக்குகின்றன.',
-      'பாரம்பரிய மீன்பிடி உரிமைகளைக் காக்க உறுதியான தொடர் நடவடிக்கை, பறிமுதல் செய்யப்பட்ட படகுகளுக்கு நியாயமான இழப்பீடு, அனைத்துப் படகுகளிலும் செயற்கைக்கோள் பாதுகாப்புக் கருவிகள் மற்றும் நவீன குளிர்பதன வசதிகள் அமைக்கப்பட வேண்டும்.',
+      'இராமநாதபுரம், நாகப்பட்டினம், புதுக்கோட்டை, தூத்துக்குடி, கன்னியாகுமரி, கடலூர் மற்றும் சென்னை கடற்கரையோரங்களில் வாழும் மீனவ மக்கள் தமிழ்நாட்டின் கடல்சார் வாழ்வின் உழைக்கும் முதுகெலும்பு.',
+      'திடீர் புயல் சீற்றம், கடல் அரிப்பு மற்றும் குளிர்பதன வசதிகள் தொலைவில் இருப்பதால் ஏற்படும் வருவாய் இழப்பு ஆகியவை கடலோரக் குடும்பங்களுக்குப் பெரும் சவாலாக உள்ளன.',
+      'அனைத்துப் படகுகளிலும் செயற்கைக்கோள் வானிலை எச்சரிக்கைக் கருவிகள், மேம்படுத்தப்பட்ட துறைமுகங்கள், நவீன குளிர்பதனக் கிடங்குகள் மற்றும் தடைக்கால வாழ்வாதார ஆதரவு மூலம் மீனவ மக்களின் வருமானத்தைப் பாதுகாக்க முடியும்.',
       'பாதுகாப்பான துறைமுகங்கள், புயல் தாங்கும் வீடுகள் மற்றும் மீனவ இளைஞர்களுக்கான உயர்கல்வி வாய்ப்புகள் மூலம் கடலோரக் குடும்பங்கள் தலைநிமிர்ந்து வாழ வழிவகுக்கப்படும்.',
     ],
   },
@@ -240,25 +245,25 @@ export const EXTENDED_BLOG_POSTS = [
     readTime: '4 min read',
     tamilReadTime: '4 நிமிட வாசிப்பு',
     featured: false,
-    imageUrl: finalPosterImg,
+    imageUrl: tvkFamilyMomentImg,
     pullQuote:
       'When women feel safe, respected, and economically independent, every household and neighbourhood rises with them.',
     tamilPullQuote:
       'பெண்கள் பாதுகாப்பாகவும், மரியாதையுடனும், பொருளாதார தன்னிறைவுடனும் வாழும்போது ஒவ்வொரு குடும்பமும் சமூகமும் உயரும்.',
     takeaways: [
       'Well-lit streets, monitored transit hubs, and rapid-response emergency desks.',
-      'Fast-track justice and zero leniency for crimes against women and children.',
+      'Supportive women’s help centres, safe evening buses, and legal awareness.',
       'Collateral-free enterprise credit and direct digital markets for women’s groups.',
     ],
     tamilTakeaways: [
       'ஒளிரும் தெருவிளக்குகள், கண்காணிக்கப்படும் பேருந்து நிலையங்கள் மற்றும் விரைவு உதவி மையம்.',
-      'பெண்கள் மற்றும் குழந்தைகளுக்கு எதிரான குற்றங்களுக்கு விரைவு நீதிமன்றம் மூலம் கடும் தண்டனை.',
+      'மகளிர் உதவி மையங்கள், பாதுகாப்பான மாலை நேரப் பேருந்துகள் மற்றும் சட்ட விழிப்புணர்வு.',
       'மகளிர் சுயஉதவிக் குழுக்களுக்குப் பிணையில்லாத் தொழில் கடன் மற்றும் நேரடி இணையச் சந்தை.',
     ],
     excerpt:
-      'Combining everyday street safety, swift justice, working-women’s hostels, and entrepreneurship support for women in every district.',
+      'Combining everyday street safety, helpful commuter services, working-women’s hostels, and entrepreneurship support for women in every district.',
     tamilExcerpt:
-      'தினசரி பொதுவெளிப் பாதுகாப்பு, விரைவு நீதி, மகளிர் விடுதிகள் மற்றும் பெண்கள் தொழில் முனைவோர் ஆதரவு குறித்த செயல் திட்டம்.',
+      'தினசரி பொதுவெளிப் பாதுகாப்பு, பயண வசதிகள், மகளிர் விடுதிகள் மற்றும் பெண்கள் தொழில் முனைவோர் ஆதரவு குறித்த செயல் திட்டம்.',
     content: [
       'Tamil Nadu has long benefited from high women’s participation in education, healthcare, textiles, banking, and software. Protecting and expanding that progress requires removing everyday anxieties around travel, workplace safety, and financial access.',
       'Bright street lighting, active CCTV networks at bus stands and suburban stations, dependable evening bus services, and dedicated all-women police support desks make public life genuinely safer.',
@@ -274,8 +279,8 @@ export const EXTENDED_BLOG_POSTS = [
   },
   {
     id: 'transparent-digital-governance',
-    title: 'Corruption-Free Offices: Bringing Speed & Honesty to Everyday Services',
-    tamilTitle: 'லஞ்சமற்ற அரசு அலுவலகங்கள் — மக்களுக்கு விரைவான, வெளிப்படையான சேவை',
+    title: 'Digital Public Services: Bringing Speed & Clarity to Everyday Life',
+    tamilTitle: 'டிஜிட்டல் பொதுச் சேவைகள் — மக்களுக்கு விரைவான, வெளிப்படையான அனுபவம்',
     category: 'Ideology',
     tamilCategory: 'கொள்கை',
     date: 'Nov 2025',
@@ -283,36 +288,36 @@ export const EXTENDED_BLOG_POSTS = [
     readTime: '4 min read',
     tamilReadTime: '4 நிமிட வாசிப்பு',
     featured: false,
-    imageUrl: heroBgTexture,
+    imageUrl: tvkPodiumAddressImg,
     pullQuote:
-      'Citizens should never have to pay a bribe or make five trips just to receive a certificate that is already their right.',
+      'Simple, clear digital portals let every citizen receive everyday certificates and services quickly from home.',
     tamilPullQuote:
-      'தன் உரிமையான ஒரு சான்றிதழைப் பெற எந்தக் குடிமகனும் லஞ்சம் கொடுக்கவோ ஐந்து முறை அலையவோ கூடாது.',
+      'எளிமையான டிஜிட்டல் சேவைகள் ஒவ்வொரு குடிமகனுக்கும் அத்தியாவசியச் சான்றிதழ்களை விரைவாகவும் வெளிப்படையாகவும் கொண்டு சேர்க்கும்.',
     takeaways: [
-      'Time-bound Right-to-Service delivery guarantees for pattas, certificates, and pensions.',
-      'Open public dashboards showing every road, water, and building tender cost.',
-      'Empowered village gram sabhas and ward committees auditing local works.',
+      'Time-bound digital delivery tracking for pattas, certificates, and pensions.',
+      'Open public dashboards showing road, water, and community project progress.',
+      'Active village gram sabhas and ward committees shaping local priorities.',
     ],
     tamilTakeaways: [
-      'பட்டா, சான்றிதழ்கள் மற்றும் ஓய்வூதியங்களுக்குக் காலவரையறைக்குட்பட்ட சேவை உத்தரவாதம்.',
-      'சாலை, குடிநீர் மற்றும் கட்டிட ஒப்பந்தச் செலவுகளை மக்கள் காணும் வெளிப்படையான இணையதளம்.',
-      'உள்ளூர் பணிகளின் தரத்தைச் சரிபார்க்க கிராம சபைகள் மற்றும் வார்டு குழுக்களுக்கு அதிகாரம்.',
+      'பட்டா, சான்றிதழ்கள் மற்றும் ஓய்வூதியங்களுக்குக் காலவரையறைக்குட்பட்ட ஆன்லைன் கண்காணிப்பு.',
+      'சாலை, குடிநீர் மற்றும் சமூகப் பணிகளின் முன்னேற்றத்தைக் காட்டும் பொது இணையதளம்.',
+      'உள்ளூர் வளர்ச்சித் தேவைகளைத் திட்டமிடும் கிராம சபைகள் மற்றும் வார்டு குழுக்கள்.',
     ],
     excerpt:
-      'How open tender dashboards, time-bound digital certificates, and accountable local offices restore trust in public administration.',
+      'How open project dashboards, time-bound digital certificates, and citizen-friendly local offices make everyday life smoother.',
     tamilExcerpt:
-      'வெளிப்படையான ஒப்பந்தத் தகவல் பலகை, குறித்த நேர டிஜிட்டல் சான்றிதழ்கள் மற்றும் பொறுப்புணர்வுள்ள நிர்வாகம் மூலம் மக்கள் நம்பிக்கையை மீட்டெடுத்தல்.',
+      'வெளிப்படையான திட்டத் தகவல் பலகை, குறித்த நேர டிஜிட்டல் சான்றிதழ்கள் மற்றும் மக்கள் நட்பு சேவைகள் குறித்த பார்வை.',
     content: [
-      'Honest governance is felt first in small everyday moments — getting a land patta updated without middlemen, applying for a senior pension without running from desk to desk, or seeing a newly laid street road last through more than one monsoon.',
-      'Technology can eliminate middlemen when designed for citizens rather than bureaucracy. A clear online tracking ID for every application, backed by automatic escalation when deadlines pass, protects both honest staff and ordinary applicants.',
-      'Equally transformative is publishing public-works budgets and contractor warranties openly on municipal and panchayat boards. When residents know how much was sanctioned for their street drain or school roof, quality automatically improves.',
-      'Clean administration is not an impossible dream — Kamarajar proved it in Tamil Nadu decades ago, and modern transparency tools make it more achievable than ever today.',
+      'Thoughtful administration is felt first in small everyday moments — getting a land record updated smoothly online, applying for a senior pension with clear tracking, or seeing a newly laid street road built to last across monsoons.',
+      'Technology serves citizens best when built for clarity and ease of use. A simple online tracking ID for every application, backed by clear timelines, supports both hardworking staff and ordinary applicants.',
+      'Publishing local project timelines and quality standards openly on municipal and panchayat boards builds shared pride in every street drain, park, and school renovation.',
+      'Modern transparency tools make efficient, citizen-friendly public service more achievable than ever across Tamil Nadu.',
     ],
     tamilContent: [
-      'நேர்மையான ஆட்சி என்பது முதலில் மக்களின் அன்றாட அனுபவத்தில்தான் தெரிய வேண்டும் — இடைத்தரகர் இல்லாமல் பட்டா மாற்றம், அலைச்சல் இல்லாமல் முதியோர் ஓய்வூதியம், ஒரு மழைக்கே பெயர்ந்து போகாத தரமான தெருச் சாலைகள்.',
-      'ஒவ்வொரு விண்ணப்பத்திற்கும் தெளிவான ஆன்லைன் கண்காணிப்பு எண் மற்றும் காலக்கெடு தாண்டினால் தானாகவே உயர் அதிகாரிக்குச் செல்லும் நடைமுறை கொண்டு வரப்பட்டால், நேர்மையான அலுவலர்களும் சாமானிய மக்களும் ஒருசேரப் பயனடைவார்கள்.',
-      'தெரு வடிகால், பள்ளி கட்டிடம், சாலைப் பணிகளுக்கான நிதி மற்றும் ஒப்பந்ததாரர் விவரங்களை ஊராட்சி மற்றும் நகராட்சிப் பலகைகளில் வெளிப்படையாக வெளியிடும்போது பணியின் தரம் தானாக உயரும்.',
-      'ஊழலற்ற நிர்வாகம் என்பது நிறைவேற்ற முடியாத கனவு அல்ல — காமராஜர் அதைத் தமிழ்நாட்டில் நிகழ்த்திக் காட்டினார்; இன்றைய வெளிப்படையான தொழில்நுட்பத்தால் அதை இன்னும் சிறப்பாகச் செயல்படுத்த முடியும்.',
+      'திறமையான நிர்வாகம் என்பது முதலில் மக்களின் அன்றாட அனுபவத்தில்தான் தெரிய வேண்டும் — எளிமையான ஆன்லைன் பட்டா மாற்றம், அலைச்சல் இல்லாமல் முதியோர் ஓய்வூதியம் மற்றும் நீடித்து உழைக்கும் தரமான தெருச் சாலைகள்.',
+      'ஒவ்வொரு விண்ணப்பத்திற்கும் தெளிவான ஆன்லைன் கண்காணிப்பு எண்ணும் கால அட்டவணையும் வழங்கப்பட்டால், அலுவலர்களும் சாமானிய மக்களும் ஒருசேரப் பயனடைவார்கள்.',
+      'தெரு வடிகால், பள்ளி கட்டிடம், சாலைப் பணிகளுக்கான திட்ட விவரங்களை ஊராட்சி மற்றும் நகராட்சிப் பலகைகளில் வெளிப்படையாக வெளியிடும்போது சமூகப் பங்கேற்பும் பணியின் தரமும் மேலும் உயரும்.',
+      'நவீன டிஜிட்டல் தொழில்நுட்பம் தமிழ்நாடு முழுவதும் வேகமான, மக்கள் நட்பு சேவைகளை எளிதாக்குகிறது.',
     ],
   },
   {
@@ -412,7 +417,7 @@ export const EXTENDED_BLOG_POSTS = [
     readTime: '4 min read',
     tamilReadTime: '4 நிமிட வாசிப்பு',
     featured: false,
-    imageUrl: galleryVictoryImg,
+    imageUrl: tvkEducationAwardsImg,
     pullQuote:
       'Strong village clinics save lives before emergencies ever reach overcrowded city hospitals.',
     tamilPullQuote:
@@ -498,7 +503,7 @@ export const EXTENDED_BLOG_POSTS = [
     readTime: '4 min read',
     tamilReadTime: '4 நிமிட வாசிப்பு',
     featured: false,
-    imageUrl: galleryFeaturedImg,
+    imageUrl: tvkParandurVisitImg,
     pullQuote:
       'Democracy works best when villagers themselves decide which street, tank, or school needs attention first.',
     tamilPullQuote:

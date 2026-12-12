@@ -14,6 +14,16 @@ import galleryCadreImg from '../../assets/images/94aa6765991d9252f84b9940e94b7a9
 import gallerySpeechImg from '../../assets/images/b0b51eb12242cd4bbc7183b7a7ce943a.jpg';
 import galleryVisionImg from '../../assets/images/e3efacfdbda2cdf784ae36ce2f271f55.jpg';
 
+import tvkFlagHoistingImg from '../../assets/images/tvk-flag-hoisting.webp';
+import tvkVikravandiImg from '../../assets/images/tvk-vikravandi-conference.jpg';
+import tvkPodiumAddressImg from '../../assets/images/tvk-podium-address.jpg';
+import tvkEducationAwardsImg from '../../assets/images/tvk-education-awards.jpg';
+import tvkStudentHonorsImg from '../../assets/images/tvk-student-honors.jpg';
+import tvkFamilyMomentImg from '../../assets/images/tvk-family-moment.jpg';
+import tvkParandurVisitImg from '../../assets/images/tvk-parandur-visit.webp';
+import tvkPublicRallyImg from '../../assets/images/tvk-public-rally.jpg';
+import tvkIdeologyLeadersImg from '../../assets/images/tvk-ideology-leaders.webp';
+
 export {
   BLOG_POSTS,
   HERITAGE_PILLARS,
@@ -37,9 +47,9 @@ export const BRAND = {
   heroHeadlineEn1: 'For the People,',
   heroHeadlineEn2: 'With the People.',
   heroLeadTamil:
-    'சாதி, மதம், பாகுபாடு இன்றி தமிழ்நாட்டின் ஒவ்வொரு குடும்பத்திற்கும் சமமான வாய்ப்பு, தரமான கல்வி மற்றும் ஊழலற்ற நிர்வாகத்தைக் கொண்டு சேர்க்கும் மக்கள் இயக்கம்.',
+    'தமிழ்நாட்டின் ஒவ்வொரு குடும்பத்திற்கும் சமமான வாய்ப்பு, தரமான கல்வி மற்றும் வெளிப்படையான மக்கள் நலச் சேவைகளை முன்னெடுக்கும் மக்கள் இயக்கம்.',
   heroLeadEn:
-    'A people-driven political movement in Tamil Nadu built on equality, social justice, strong public education, and honest, accountable governance.',
+    'A people-centred movement in Tamil Nadu focused on equal opportunity, strong public education, and transparent, accountable public service.',
   logoUrl: tvkLogo,
   heroCutoutUrl: heroLeaderCutout,
   joinMovementUrl: joinMovementImg,
@@ -72,23 +82,23 @@ export const INTRODUCTION_CONTENT = {
   headingEn: 'A New Chapter in Tamil Nadu Public Life',
   headingTa: 'தமிழ்நாடு அரசியலில் புதிய மாற்றம்',
   descriptionEn:
-    'Founded on February 2, 2024, Tamilaga Vettri Kazhagam (TVK) brings together ordinary citizens, students, workers, farmers, and young volunteers who want clean, responsive politics focused on everyday life rather than empty slogans.',
+    'Founded on February 2, 2024, Tamilaga Vettri Kazhagam (TVK) brings together ordinary citizens, students, workers, farmers, and young volunteers focused on constructive, people-first progress across everyday life.',
   descriptionTa:
-    '2024 பிப்ரவரி 2 அன்று தொடங்கப்பட்ட தமிழக வெற்றிக் கழகம், வெற்று வாக்குறுதிகளைத் தாண்டி சாமானிய மக்களின் அன்றாடத் தேவைகளுக்கும் எதிர்காலத்திற்கும் நேர்மையாகப் பணியாற்ற உருவாக்கப்பட்ட இயக்கம்.',
+    '2024 பிப்ரவரி 2 அன்று தொடங்கப்பட்ட தமிழக வெற்றிக் கழகம், சாமானிய மக்கள், மாணவர்கள், விவசாயிகள் மற்றும் இளைஞர்களின் அன்றாட முன்னேற்றத்திற்கும் எதிர்காலத்திற்கும் ஆக்கப்பூர்வமாகப் பணியாற்றும் மக்கள் இயக்கம்.',
   secondaryEn:
-    'Guided by the Thirukkural principle "All lives are equal by birth", the movement stands firmly for social justice, secular harmony, women’s safety, and balanced growth across all 38 districts.',
+    'Guided by the Thirukkural principle "All lives are equal by birth", the movement stands for social harmony, equal dignity, women’s safety, and balanced growth across all 38 districts.',
   secondaryTa:
-    '“பிறப்பொக்கும் எல்லா உயிர்க்கும்” என்ற திருவள்ளுவரின் அறநெறியை அடித்தளமாகக் கொண்டு, சமூக நீதி, மதச்சார்பற்ற ஒற்றுமை, பெண்கள் பாதுகாப்பு மற்றும் 38 மாவட்டங்களிலும் சமச்சீர் வளர்ச்சிக்காகக் கழகம் செயல்படுகிறது.',
+    '“பிறப்பொக்கும் எல்லா உயிர்க்கும்” என்ற திருவள்ளுவரின் அறநெறியை அடித்தளமாகக் கொண்டு, சமூக நல்லிணக்கம், சமத்துவம், பெண்கள் பாதுகாப்பு மற்றும் 38 மாவட்டங்களிலும் சமச்சீர் வளர்ச்சிக்காகச் செயல்படுகிறது.',
   highlightsEn: [
-    'Clean, transparent, corruption-free public administration',
-    'Free, modern quality education and skill opportunities for every student',
-    'Strong protection for farmers, fishermen, weavers, and daily-wage workers',
-    'Equal respect and safety for women, children, and senior citizens',
+    'Transparent, digital, and citizen-friendly public administration',
+    'Modern quality education and skill opportunities for every student',
+    'Strong support for farmers, coastal communities, weavers, and working families',
+    'Equal respect, accessibility, and safety for women, children, and senior citizens',
   ],
   highlightsTa: [
-    'வெளிப்படையான, ஊழலற்ற, மக்களுக்குப் பதில் சொல்லும் நிர்வாகம்',
+    'வெளிப்படையான, டிஜிட்டல் மற்றும் மக்களுக்குப் பதில் சொல்லும் நிர்வாகம்',
     'கிராமம் முதல் நகரம் வரை அனைத்து மாணவர்களுக்கும் தரமான கல்வி மற்றும் வேலைவாய்ப்பு',
-    'விவசாயிகள், மீனவர்கள், நெசவாளர்கள் மற்றும் தொழிலாளர்களின் வாழ்வாதாரப் பாதுகாப்பு',
+    'விவசாயிகள், கடலோர மக்கள், நெசவாளர்கள் மற்றும் உழைக்கும் குடும்பங்களின் வாழ்வாதார ஆதரவு',
     'பெண்கள், குழந்தைகள் மற்றும் முதியோருக்கான முழுமையான பாதுகாப்பு மற்றும் மரியாதை',
   ],
 };
@@ -101,9 +111,9 @@ export const WELFARE_ORIGIN = {
   headingEn: 'Ilaya Thalapathy Vijay Welfare Association',
   headingTa: 'இளையதளபதி விஜய் நற்பணி மன்றம்',
   storyEn:
-    'The journey of our leader was not laid out with flowers. He turned obstacles into stepping stones and marched forward with determination. His life stands as a story of success. Since 1992, his supporters have been defined by their commitment to social service. What began as a gathering of admirers naturally evolved into a fan movement. He then transformed it into a service organization, and ultimately into a people’s movement — a true testament to his leadership. He introduced a flag for the movement and gave it a powerful call: “Work! Rise! You Can!” — a vision that continues to inspire and lead the way.',
+    'Decades before entering public life, a deep bond of community service took root in 1992 through local welfare associations started by dedicated well-wishers across Tamil Nadu. Over the years, these neighbourhood groups steadily expanded their work — organizing educational support, blood donation camps, and relief outreach. In 2009, those volunteer efforts came together under Vijay Makkal Iyakkam with an uplifting message of self-reliance and perseverance: “Work! Rise! You Can!” — laying the civic foundation that grew into Tamilaga Vettri Kazhagam in 2024.',
   storyTa:
-    'நம் தலைவரின் பயணம் மலர்களால் அமைக்கப்பட்டது அல்ல. தடைகளையெல்லாம் படிக்கட்டுகளாக மாற்றி உறுதியுடன் முன்னேறினார். அவரது வாழ்க்கையே வெற்றியின் வரலாறாக நிற்கிறது. 1992-ஆம் ஆண்டு முதல் அவரது ஆதரவாளர்கள் சமூக சேவையில் தங்களை அர்ப்பணித்து அடையாளம் பெற்றனர். ரசிகர்களின் ஒருங்கிணைப்பாகத் தொடங்கியது இயல்பாகவே ஒரு ரசிகர் இயக்கமாக வளர்ந்தது. அதனை நற்பணி இயக்கமாகவும், இறுதியில் மக்கள் இயக்கமாகவும் மாற்றியமைத்தது அவரது தலைமைப் பண்பிற்குச் சான்றாகும். இயக்கத்திற்கான கொடியை அறிமுகப்படுத்தி, “உழைத்திடு! உயர்ந்திடு! உன்னால் முடியும்!” என்ற எழுச்சி மிக்க முழக்கத்தை வழங்கினார் — அந்தத் தொலைநோக்கு இன்றும் நம்மை வழிநடத்துகிறது.',
+    'பொது வாழ்வில் அடியெடுத்து வைப்பதற்கு பல ஆண்டுகளுக்கு முன்பே, 1992-ஆம் ஆண்டில் தமிழ்நாடு முழுவதும் உள்ள தன்னார்வலர்கள் தொடங்கிய நற்பணி மன்றங்கள் மூலம் சமூக சேவைப் பயணம் வேரூன்றியது. கல்வி உதவி, இரத்த தான முகாம்கள் மற்றும் நிவாரணப் பணிகள் என ஆண்டுகள் தோறும் விரிவடைந்த இந்த முயற்சிகள், 2009-இல் விஜய் மக்கள் இயக்கமாக ஒருங்கிணைந்து “உழைத்திடு! உயர்ந்திடு! உன்னால் முடியும்!” என்ற தன்னம்பிக்கை முழக்கத்துடன் வளர்ந்து, 2024-இல் தமிழக வெற்றிக் கழகமாகப் பரிணமித்தன.',
   mottoEn: '“Work! Rise! You Can!”',
   mottoTa: '“உழைத்திடு! உயர்ந்திடு! உன்னால் முடியும்!”',
   evolutionEn: [
@@ -121,12 +131,12 @@ export const WELFARE_ORIGIN = {
 export const CORE_VALUES = [
   {
     id: 'social-justice',
-    title: 'Social Justice & Equality',
-    tamilTitle: 'சமூக நீதியும் சமத்துவமும்',
+    title: 'Social Harmony & Equality',
+    tamilTitle: 'சமூக நல்லிணக்கமும் சமத்துவமும்',
     description:
-      'Standing for dignity and equal rights for every citizen regardless of caste, religion, gender, or economic background.',
+      'Upholding dignity, mutual respect, and equal opportunity for every family across all regions and backgrounds.',
     tamilDescription:
-      'சாதி, மதம், பாலினம், பொருளாதார வேறுபாடு இன்றி ஒவ்வொரு குடிமகனுக்கும் சம உரிமையும் சுயமரியாதையும் கிடைப்பதை உறுதி செய்தல்.',
+      'எந்த வேறுபாடும் இன்றி ஒவ்வொரு குடிமகனுக்கும் சுயமரியாதை, பரஸ்பர மரியாதை மற்றும் சம வாய்ப்பு கிடைப்பதை ஊக்குவித்தல்.',
     imageUrl: galleryVisionImg,
   },
   {
@@ -283,6 +293,105 @@ export const GALLERY_ITEMS = [
     featured: false,
     imageUrl: heroPortrait,
   },
+  {
+    id: 'gallery-11',
+    title: 'Flag Unveil Celebration',
+    tamilTitle: 'கழகக் கொடியேற்று விழா',
+    category: 'Party Flag',
+    tamilCategory: 'கழகக் கொடி',
+    caption: 'Unveiling and hoisting the red-and-yellow TVK banner on August 22, 2024.',
+    tamilCaption: '2024 ஆகஸ்ட் 22 அன்று நடைபெற்ற செம்மஞ்சள் கழகக் கொடியேற்று விழாத் தருணம்.',
+    featured: false,
+    imageUrl: tvkFlagHoistingImg,
+  },
+  {
+    id: 'gallery-12',
+    title: 'Vikravandi First State Conference',
+    tamilTitle: 'விக்ரவாண்டி முதல் மாநில மாநாடு',
+    category: 'Conference',
+    tamilCategory: 'மாநாடு',
+    caption: 'Aerial view of lakhs of citizens and cadres gathering at the historic Vikravandi state conference.',
+    tamilCaption: 'லட்சக்கணக்கான மக்கள் மற்றும் தொண்டர்கள் திரண்ட வரலாற்றுச் சிறப்புமிக்க விக்ரவாண்டி மாநாடு.',
+    featured: false,
+    imageUrl: tvkVikravandiImg,
+  },
+  {
+    id: 'gallery-13',
+    title: 'Addressing the Next Generation',
+    tamilTitle: 'இளைஞர்களுக்கு ஊக்க உரை',
+    category: 'Public Meet',
+    tamilCategory: 'மக்கள் சந்திப்பு',
+    caption: 'Speaking from the TVK stage under the banner of equality and our five ideological guides.',
+    tamilCaption: 'பிறப்பொக்கும் எல்லா உயிர்க்கும் என்ற அறநெறியுடன் கழக மேடையில் எழுச்சி உரை.',
+    featured: false,
+    imageUrl: tvkPodiumAddressImg,
+  },
+  {
+    id: 'gallery-14',
+    title: 'TVK Education Awards Ceremony',
+    tamilTitle: 'கல்வி விருது விழா வரவேற்பு',
+    category: 'Outreach',
+    tamilCategory: 'கல்வி விழா',
+    caption: 'Warmly greeting students, parents, and volunteers at the annual TVK Education Awards.',
+    tamilCaption: 'ஆண்டு கல்வி விருது விழாவில் மாணவர்கள், பெற்றோர்கள் மற்றும் தொண்டர்களுக்கு வணக்கம்.',
+    featured: false,
+    imageUrl: tvkEducationAwardsImg,
+  },
+  {
+    id: 'gallery-15',
+    title: 'Honoring Top-Scoring Students',
+    tamilTitle: 'சிறந்த மாணவர்களுக்கு கல்வி விருது',
+    category: 'Outreach',
+    tamilCategory: 'கல்வி விருது',
+    caption: 'Celebrating 10th and 12th board exam achievers and their proud families across Tamil Nadu.',
+    tamilCaption: '10 மற்றும் 12-ஆம் வகுப்பு பொதுத் தேர்வில் சாதனை படைத்த மாணவர்கள் மற்றும் பெற்றோர்களைக் கௌரவித்தல்.',
+    featured: false,
+    imageUrl: tvkStudentHonorsImg,
+  },
+  {
+    id: 'gallery-16',
+    title: 'With Children & Families',
+    tamilTitle: 'குழந்தைகள் மற்றும் குடும்பங்களுடன்',
+    category: 'Public Meet',
+    tamilCategory: 'மக்கள் சந்திப்பு',
+    caption: 'Sharing heartfelt moments with children, parents, and citizens from every walk of life.',
+    tamilCaption: 'குழந்தைகள், பெற்றோர்கள் மற்றும் பொதுமக்களுடன் அன்பும் நெருக்கமும் நிறைந்த தருணம்.',
+    featured: false,
+    imageUrl: tvkFamilyMomentImg,
+  },
+  {
+    id: 'gallery-17',
+    title: 'Community Outreach & Flag Greeting',
+    tamilTitle: 'மக்கள் சந்திப்பு மற்றும் கொடி வணக்கம்',
+    category: 'Campaign',
+    tamilCategory: 'களப்பணி',
+    caption: 'Greeting local residents and well-wishers warmly while holding the red-and-yellow banner.',
+    tamilCaption: 'உள்ளூர் மக்கள் மற்றும் ஆதரவாளர்களைக் கழகக் கொடியுடன் அன்போடு சந்தித்த தருணம்.',
+    featured: false,
+    imageUrl: tvkParandurVisitImg,
+  },
+  {
+    id: 'gallery-18',
+    title: 'Statewide Public Outreach',
+    tamilTitle: 'தமிழகம் முழுவதும் மக்கள் சந்திப்பு',
+    category: 'Campaign',
+    tamilCategory: 'பிரச்சாரம்',
+    caption: 'Greeting crowds wearing the red-and-yellow TVK shawl during district public outreach.',
+    tamilCaption: 'கழகச் செம்மஞ்சள் துண்டு அணிந்து மாவட்ட மக்கள் சந்திப்பில் பொதுமக்களுக்கு வணக்கம்.',
+    featured: false,
+    imageUrl: tvkPublicRallyImg,
+  },
+  {
+    id: 'gallery-19',
+    title: 'Five Ideological Guides of TVK',
+    tamilTitle: 'கழகத்தின் ஐந்து கொள்கைத் தலைவர்கள்',
+    category: 'Ideology',
+    tamilCategory: 'கொள்கை',
+    caption: 'Velu Nachiyar, Kamarajar, Periyar, Dr. B.R. Ambedkar, and Anjalai Ammal — the moral compass of TVK.',
+    tamilCaption: 'வேலு நாச்சியார், காமராஜர், பெரியார், டாக்டர் அம்பேத்கர் மற்றும் அஞ்சலை அம்மாள் — கழகத்தின் வழிகாட்டிகள்.',
+    featured: false,
+    imageUrl: tvkIdeologyLeadersImg,
+  },
 ];
 
 export const FINAL_POSTER_CONTENT = {
@@ -291,16 +400,18 @@ export const FINAL_POSTER_CONTENT = {
   headingEn: 'Together for a Better Tamil Nadu',
   headingTa: 'ஒன்றாக இணைவோம், புதிய தமிழ்நாட்டை உருவாக்குவோம்',
   closingEn:
-    'Join hands with Tamilaga Vettri Kazhagam in building an equal, educated, and prosperous Tamil Nadu for the next generation.',
+    'Explore creative posters and community stories celebrating equality, quality education, and shared progress across Tamil Nadu.',
   closingTa:
-    'சமத்துவம், தரமான கல்வி மற்றும் ஊழலற்ற மக்கள் ஆட்சியை நோக்கிய பயணத்தில் தமிழக வெற்றிக் கழகத்துடன் இணையுங்கள்.',
+    'சமத்துவம், தரமான கல்வி மற்றும் மக்கள் முன்னேற்றத்தைப் போற்றும் போஸ்டர்கள் மற்றும் சமூகப் பதிவுகளைப் பகிர்ந்து கொள்ளுங்கள்.',
   ctaEn: 'Back to Top',
   ctaTa: 'மேலே செல்ல',
 };
 
 export const FOOTER_CONTENT = {
-  copyrightEn: '© 2026 Tamilaga Vettri Kazhagam (TVK). All rights reserved.',
-  copyrightTa: '© 2026 தமிழக வெற்றிக் கழகம். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.',
+  copyrightEn:
+    '© 2026 RabbitQR · Independent TVK Community & Poster Hub (Not an official party website).',
+  copyrightTa:
+    '© 2026 RabbitQR · சுயாதீன TVK சமூக & போஸ்டர் தளம் (அதிகாரப்பூர்வ கட்சித் தளம் அல்ல).',
   socials: [
     { label: 'X (Twitter)', tamilLabel: 'எக்ஸ் (Twitter)', href: '#contact', icon: 'Share2' },
     { label: 'Instagram', tamilLabel: 'இன்ஸ்டாகிராம்', href: '#contact', icon: 'Camera' },

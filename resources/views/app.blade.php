@@ -3,15 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tamilaga Vettri Kazhagam (TVK) | Equality for All by Birth</title>
+    <title>TVK Community &amp; Poster Hub | Equality, Education &amp; Public Welfare</title>
 
     <meta
       name="description"
-      content="Tamilaga Vettri Kazhagam (TVK) — Standing with the people of Tamil Nadu for social justice, quality education, and clean governance."
+      content="Independent TVK community showcase and poster hub powered by RabbitQR — sharing bilingual posters, public-welfare perspectives, and Tamil Nadu development stories."
     />
     <meta
       name="keywords"
-      content="Tamilaga Vettri Kazhagam, TVK, Tamil Nadu, Social Justice, Public Welfare"
+      content="TVK Poster App, Tamil Nadu, Community Hub, Public Welfare, Education, RabbitQR"
     />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#FFFFFF" />
@@ -19,29 +19,29 @@
     <link rel="canonical" href="{{ url()->current() }}" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Tamilaga Vettri Kazhagam (TVK)" />
-    <meta property="og:title" content="Tamilaga Vettri Kazhagam (TVK) | Equality for All by Birth" />
+    <meta property="og:site_name" content="TVK Community &amp; Poster Hub" />
+    <meta property="og:title" content="TVK Community &amp; Poster Hub | Equality, Education &amp; Public Welfare" />
     <meta
       property="og:description"
-      content="Standing with the people of Tamil Nadu for social justice, quality education, and clean governance."
+      content="Independent TVK community showcase and poster hub powered by RabbitQR — sharing bilingual posters and public-welfare stories."
     />
     <meta property="og:url" content="{{ url()->current() }}" />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:locale:alternate" content="ta_IN" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Tamilaga Vettri Kazhagam (TVK) | Equality for All by Birth" />
+    <meta name="twitter:title" content="TVK Community &amp; Poster Hub | Equality, Education &amp; Public Welfare" />
     <meta
       name="twitter:description"
-      content="Standing with the people of Tamil Nadu for social justice, quality education, and clean governance."
+      content="Independent TVK community showcase and poster hub powered by RabbitQR — sharing bilingual posters and public-welfare stories."
     />
 
     @php
       $tvkSchema = [
           '@context' => 'https://schema.org',
-          '@type' => 'Organization',
-          'name' => 'Tamilaga Vettri Kazhagam',
-          'alternateName' => ['TVK', 'தமிழக வெற்றிக் கழகம்'],
+          '@type' => 'WebSite',
+          'name' => 'TVK Community & Poster Hub',
+          'alternateName' => ['TVK Poster Hub', 'தமிழக வெற்றிக் கழகம் சமூகத் தளம்'],
           'url' => url('/'),
       ];
     @endphp

@@ -7,6 +7,11 @@ import galleryVictoryImg from '../../assets/images/83580dfd07349f0ab6833b9d679bf
 import galleryCadreImg from '../../assets/images/94aa6765991d9252f84b9940e94b7a97.jpg';
 import gallerySpeechImg from '../../assets/images/b0b51eb12242cd4bbc7183b7a7ce943a.jpg';
 import galleryVisionImg from '../../assets/images/e3efacfdbda2cdf784ae36ce2f271f55.jpg';
+import tvkFlagHoistingImg from '../../assets/images/tvk-flag-hoisting.webp';
+import tvkVikravandiImg from '../../assets/images/tvk-vikravandi-conference.jpg';
+import tvkStudentHonorsImg from '../../assets/images/tvk-student-honors.jpg';
+import tvkPublicRallyImg from '../../assets/images/tvk-public-rally.jpg';
+import tvkIdeologyLeadersImg from '../../assets/images/tvk-ideology-leaders.webp';
 import { EXTENDED_BLOG_POSTS } from './movementArticles';
 
 export { GUIDING_LEADERS, POLICY_MANIFESTO } from './manifestoChapters';
@@ -30,18 +35,18 @@ const CORE_BLOG_POSTS = [
     featured: true,
     imageUrl: galleryFeaturedImg,
     pullQuote:
-      'Beyond divisions of caste or creed, humanity and equality must guide Tamil Nadu forward.',
+      'Humanity, mutual respect, and equal opportunity are the strongest guides for Tamil Nadu’s future.',
     tamilPullQuote:
-      'சாதி, மத வேறுபாடுகளைத் தாண்டி மனிதநேயமும் சமத்துவமுமே தமிழ்நாட்டை வழிநடத்த வேண்டும்.',
+      'மனிதநேயமும், பரஸ்பர மரியாதையும், சம வாய்ப்புமே தமிழ்நாட்டின் எதிர்காலத்தை வழிநடத்தும் வலிமை.',
     takeaways: [
       'Equal opportunity in education, jobs, and public life for every community.',
-      'Zero tolerance for divisive politics or discrimination.',
-      'Governance measured by how well it lifts ordinary working families.',
+      'Constructive, respectful civic unity that brings neighbourhoods together.',
+      'Progress measured by how well it lifts ordinary working families.',
     ],
     tamilTakeaways: [
       'கல்வி, வேலைவாய்ப்பு மற்றும் பொது வாழ்வில் அனைத்து மக்களுக்கும் சம வாய்ப்பு.',
-      'பிரிவினைவாத அரசியல் மற்றும் பாகுபாட்டிற்கு எவ்வித இடமும் இல்லை.',
-      'சாமானிய உழைக்கும் குடும்பங்களின் முன்னேற்றமே நல்லாட்சியின் அளவுகோல்.',
+      'மக்களை ஒன்றிணைக்கும் ஆக்கப்பூர்வமான, நாகரிகமான சமூக ஒற்றுமை.',
+      'சாமானிய உழைக்கும் குடும்பங்களின் முன்னேற்றமே உண்மையான வளர்ச்சியின் அளவுகோல்.',
     ],
     excerpt:
       'Drawing directly from Thiruvalluvar and Tamil Nadu’s reform legacy, TVK places human dignity and social justice at the centre of every policy.',
@@ -71,7 +76,7 @@ const CORE_BLOG_POSTS = [
     readTime: '4 min read',
     tamilReadTime: '4 நிமிட வாசிப்பு',
     featured: false,
-    imageUrl: galleryVictoryImg,
+    imageUrl: tvkStudentHonorsImg,
     pullQuote:
       'Education is not a commercial commodity; it is the fundamental right of every student.',
     tamilPullQuote:
@@ -112,7 +117,7 @@ const CORE_BLOG_POSTS = [
     readTime: '3 min read',
     tamilReadTime: '3 நிமிட வாசிப்பு',
     featured: false,
-    imageUrl: flagShowcaseImg,
+    imageUrl: tvkFlagHoistingImg,
     pullQuote:
       'The Vaagai flower signifies righteous victory, while the twin elephants stand for strength and protection of the people.',
     tamilPullQuote:
@@ -153,7 +158,7 @@ const CORE_BLOG_POSTS = [
     readTime: '5 min read',
     tamilReadTime: '5 நிமிட வாசிப்பு',
     featured: false,
-    imageUrl: galleryVisionImg,
+    imageUrl: tvkIdeologyLeadersImg,
     pullQuote:
       'Social justice, integrity, and courage are the enduring lessons passed down by our guiding leaders.',
     tamilPullQuote:
@@ -235,7 +240,7 @@ const CORE_BLOG_POSTS = [
     readTime: '3 min read',
     tamilReadTime: '3 நிமிட வாசிப்பு',
     featured: false,
-    imageUrl: galleryCadreImg,
+    imageUrl: tvkPublicRallyImg,
     pullQuote:
       'Real public life is standing with people every single day, not only during elections.',
     tamilPullQuote:
@@ -274,21 +279,21 @@ export const HERITAGE_PILLARS = [
     id: 'pillar-people',
     eyebrowEn: 'People First',
     eyebrowTa: 'மக்கள் நலன்',
-    titleEn: 'Honest, Accountable Governance',
-    titleTa: 'வெளிப்படையான மக்கள் ஆட்சி',
+    titleEn: 'Transparent, Citizen-Friendly Services',
+    titleTa: 'வெளிப்படையான மக்கள் சேவை',
     descriptionEn:
-      'Every household deserves clean drinking water, reliable hospitals, safe roads, and government offices that work without bribes or delays.',
+      'Every household benefits from clean drinking water, dependable hospitals, safe roads, and smooth, timely digital public services.',
     descriptionTa:
-      'தூய குடிநீர், தரமான அரசு மருத்துவமனைகள், பாதுகாப்பான சாலைகள் மற்றும் லஞ்சம் இல்லாத நேர்மையான அரசுச் சேவை ஒவ்வொரு குடும்பத்தின் உரிமை.',
+      'தூய குடிநீர், தரமான மருத்துவமனைகள், பாதுகாப்பான சாலைகள் மற்றும் எளிமையான, வெளிப்படையான டிஜிட்டல் பொதுச் சேவைகள் ஒவ்வொரு குடும்பத்திற்கும் பயனளிக்கும்.',
     highlightsEn: [
-      'Zero-tolerance approach to corruption in public services',
-      'Faster, transparent delivery of welfare schemes to eligible families',
-      'Regular district-level public grievance redressal',
+      'Transparent, digital-first approach to everyday citizen services',
+      'Faster, clear delivery of welfare schemes to eligible families',
+      'Regular district-level citizen support and help desks',
     ],
     highlightsTa: [
-      'அரசுச் சேவைகளில் ஊழலுக்கு இடமில்லாத வெளிப்படையான நடைமுறை',
+      'பொதுச் சேவைகளில் வெளிப்படையான டிஜிட்டல் நடைமுறை',
       'நலத்திட்டங்கள் தகுதியான மக்களை நேரடியாகச் சென்றடைதல்',
-      'மாவட்ட அளவில் மக்களின் குறைகளை உடனுக்குடன் தீர்க்கும் அமைப்பு',
+      'மாவட்ட அளவில் மக்களின் தேவைகளைத் தீர்க்கும் உதவி மையங்கள்',
     ],
     imageUrl: heroPortrait,
   },
@@ -359,7 +364,7 @@ export const JOURNEY_MILESTONES = [
       'Unveiled the red-and-yellow TVK flag featuring the Vaagai flower and twin elephants along with the party anthem at Panaiyur.',
     summaryTa:
       'பனையூரில் வாகை மலர் மற்றும் இரு யானைகள் பொறிக்கப்பட்ட கழகக் கொடியும், கழகப் பாடலும் அறிமுகப்படுத்தப்பட்டன.',
-    imageUrl: flagShowcaseImg,
+    imageUrl: tvkFlagHoistingImg,
   },
   {
     yearEn: 'Oct 2024',
@@ -370,7 +375,7 @@ export const JOURNEY_MILESTONES = [
       'Lakhs of citizens and cadres gathered at Vikravandi where TVK announced its ideological leaders, principles, and vision for Tamil Nadu.',
     summaryTa:
       'லட்சக்கணக்கான மக்கள் கூடிய விக்ரவாண்டி முதல் மாநில மாநாட்டில் கழகத்தின் கொள்கை வழிகாட்டிகளும் செயல் திட்டங்களும் அறிவிக்கப்பட்டன.',
-    imageUrl: gallerySpeechImg,
+    imageUrl: tvkVikravandiImg,
   },
   {
     yearEn: '2025 – 2026',
@@ -381,7 +386,7 @@ export const JOURNEY_MILESTONES = [
       'Strengthening booth committees, youth and women wings, and continuous welfare outreach across every constituency.',
     summaryTa:
       'அனைத்துத் தொகுதிகளிலும் கிளைக் கழகங்களை வலுப்படுத்தி, இளைஞர் மற்றும் மகளிர் அணிகளுடன் தொடர் மக்கள் நலப் பணிகள்.',
-    imageUrl: finalPosterImg,
+    imageUrl: tvkPublicRallyImg,
   },
 ];
 
@@ -451,36 +456,36 @@ export const POSTER_FAQ = [
       'இரண்டாம்-மூன்றாம் நிலை நகரங்களில் IT, மின்சார வாகனம் மற்றும் வேளாண் தொழில் பூங்காக்கள், வினாத்தாள் கசிவில்லா அரசுத் தேர்வுகள் மற்றும் சிறு தொழில்களுக்கு நியாயமான மின்கட்டணம்-கடன் உதவி.',
   },
   {
-    questionEn: 'How does TVK prioritize women’s safety and independence?',
+    questionEn: 'How are women’s safety and economic independence supported?',
     questionTa: 'பெண்கள் பாதுகாப்பு மற்றும் முன்னேற்றத்திற்கு எவ்வாறு முன்னுரிமை அளிக்கப்படுகிறது?',
     answerEn:
-      'Well-lit streets, monitored transit hubs, fast-track courts for crimes against women and children, working-women’s hostels, and direct retail plus credit support for women’s self-help groups.',
+      'Well-lit streets, monitored transit hubs, supportive women’s help desks, working-women’s hostels, and direct retail plus credit support for women’s self-help groups.',
     answerTa:
-      'ஒளிரும் தெருவிளக்குகள், சிசிடிவி கண்காணிப்பு, விரைவு நீதிமன்றங்கள், பாதுகாப்பான மகளிர் விடுதிகள் மற்றும் மகளிர் சுயஉதவிக் குழுக்களுக்குக் கடன் & நேரடிச் சந்தை வாய்ப்புகள்.',
+      'ஒளிரும் தெருவிளக்குகள், கண்காணிக்கப்படும் போக்குவரத்து மையங்கள், மகளிர் உதவி மையங்கள், பாதுகாப்பான விடுதிகள் மற்றும் மகளிர் சுயஉதவிக் குழுக்களுக்கு நேரடிச் சந்தை வாய்ப்புகள்.',
   },
   {
-    questionEn: 'What is TVK’s stand on tackling narcotics and illicit liquor?',
-    questionTa: 'போதைப்பொருள் மற்றும் கள்ளச்சாராய ஒழிப்பில் கழகத்தின் நிலைப்பாடு என்ன?',
+    questionEn: 'What initiatives promote youth wellness and substance-free campuses?',
+    questionTa: 'இளைஞர் நலன் மற்றும் போதையற்ற கல்வி வளாகங்களுக்கு என்ன முயற்சிகள் உள்ளன?',
     answerEn:
-      'A zero-tolerance special task force targeting wholesale supply networks near campuses and borders, paired with free district rehabilitation centres and village sports grounds for youth.',
+      'Campus wellness awareness drives with parents and teachers, free confidential district counselling centres, and vibrant village sports grounds for youth.',
     answerTa:
-      'பள்ளி-கல்லூரிகள் மற்றும் எல்லைப் பகுதிகளில் போதைப்பொருள் வலைப்பின்னலை முற்றிலும் ஒழிக்கச் சிறப்புப் படை, இலவச மறுவாழ்வு மையங்கள் மற்றும் கிராமம் தோறும் விளையாட்டு மைதானங்கள்.',
+      'பெற்றோர்-ஆசிரியர் இணைந்த பள்ளி-கல்லூரி விழிப்புணர்வு முகாம்கள், இலவச மாவட்ட ஆலோசனை மையங்கள் மற்றும் கிராமம் தோறும் விளையாட்டு மைதானங்கள்.',
   },
   {
-    questionEn: 'How will fishermen and handloom weavers be protected?',
-    questionTa: 'மீனவர்கள் மற்றும் கைத்தறி நெசவாளர்களுக்கு என்ன பாதுகாப்பு வழங்கப்படும்?',
+    questionEn: 'How can coastal fishing communities and handloom weavers be supported?',
+    questionTa: 'மீனவர்கள் மற்றும் கைத்தறி நெசவாளர்களுக்கு என்ன ஆதரவுத் திட்டங்கள் முன்மொழியப்படுகின்றன?',
     answerEn:
-      'Pursuing lasting legal-diplomatic protection for fishermen at sea alongside modernized harbours and cold chains, and providing subsidized yarn banks, GI protection, and direct procurement for handloom weavers.',
+      'Satellite marine weather beacons, modernized harbours and cold chains for coastal villages, alongside subsidized yarn banks, GI promotion, and cooperative procurement for handloom weavers.',
     answerTa:
-      'மீனவர்களுக்கு நிரந்தரக் கடல் பாதுகாப்பு, நவீன துறைமுகங்கள் மற்றும் குளிர்பதன வசதி; கைத்தறி நெசவாளர்களுக்கு மானிய நூல் வங்கி, புவிசார் பாதுகாப்பு மற்றும் அரசு நேரடிக் கொள்முதல்.',
+      'மீனவர்களுக்கு செயற்கைக்கோள் வானிலை எச்சரிக்கை, நவீன துறைமுகங்கள் மற்றும் குளிர்பதன வசதி; கைத்தறி நெசவாளர்களுக்கு மானிய நூல் வங்கி, புவிசார் மேம்பாடு மற்றும் கூட்டுறவு கொள்முதல்.',
   },
   {
-    questionEn: 'How does TVK plan to make government offices corruption-free?',
-    questionTa: 'அரசு அலுவலகங்களை ஊழலற்றதாக மாற்ற என்ன நடைமுறை முன்மொழியப்படுகிறது?',
+    questionEn: 'How can everyday public services be made faster and more transparent?',
+    questionTa: 'பொது அலுவலகச் சேவைகளை எவ்வாறு விரைவாகவும் வெளிப்படையாகவும் மாற்றலாம்?',
     answerEn:
-      'Enforceable Right-to-Service time guarantees for pattas, certificates, and pensions, open online tender and budget dashboards, and empowered village gram sabhas.',
+      'Time-bound digital tracking for pattas, certificates, and pensions, open online infrastructure dashboards, and active participatory village gram sabhas.',
     answerTa:
-      'பட்டா, சான்றிதழ், ஓய்வூதியங்களுக்குக் காலவரையறை சேவை உத்தரவாதம், அனைத்துப் பொதுப்பணி ஒப்பந்தங்களையும் இணையத்தில் வெளியிடுதல் மற்றும் கிராம சபைகளுக்கு அதிகாரம்.',
+      'பட்டா, சான்றிதழ், ஓய்வூதியங்களுக்குக் காலவரையறை ஆன்லைன் கண்காணிப்பு, பொதுப்பணித் திட்டங்களை இணையத்தில் வெளியிடுதல் மற்றும் கிராம சபைகளின் பங்கேற்பு.',
   },
   {
     questionEn: 'What is TVK’s commitment to public healthcare?',
@@ -507,11 +512,11 @@ export const POSTER_FAQ = [
       'மாதம் தவறாத நேரடி ஓய்வூதியம், சக்கர நாற்காலி அணுகல் வசதிகள், இலவச உதவி உபகரணங்கள், முதியோருக்கு வீட்டிற்கே மருந்து வழங்கல் மற்றும் நியாயமான வேலைவாய்ப்பு.',
   },
   {
-    questionEn: 'Where is TVK’s state headquarters located and how are districts organized?',
-    questionTa: 'தமிழக வெற்றிக் கழகத்தின் தலைமை அலுவலகம் எங்கு உள்ளது? மாவட்டப் பணிகள் எவ்வாறு இயங்குகின்றன?',
+    questionEn: 'Who runs this website and the TVK Poster App?',
+    questionTa: 'இந்த இணையதளத்தையும் TVK Poster App-ஐயும் யார் இயக்குகிறார்கள்?',
     answerEn:
-      'TVK’s state headquarters is located at Panaiyur along East Coast Road (ECR) in Chennai, supported by active district, constituency, youth, women, and booth-level teams across all 38 districts of Tamil Nadu.',
+      'This is an independent community & poster hub created and maintained by RabbitQR (Coimbatore, Tamil Nadu) to share creative posters and constructive bilingual content. It is not an official political party portal.',
     answerTa:
-      'கழகத்தின் மாநிலத் தலைமை அலுவலகம் சென்னை கிழக்கு கடற்கரைச் சாலை (ECR) பனையூரில் அமைந்துள்ளது. தமிழ்நாட்டின் 38 மாவட்டங்களிலும் தொகுதி, இளைஞர், மகளிர் மற்றும் கிளை அணிகள் மூலம் மக்கள் பணிகள் நடைபெறுகின்றன.',
+      'இது கோயம்புத்தூரைச் சேர்ந்த RabbitQR குழுவால் உருவாக்கப்பட்ட சுயாதீன சமூக மற்றும் போஸ்டர் தளமாகும். இது எந்த அரசியல் கட்சியின் அதிகாரப்பூர்வ இணையதளமும் அல்ல.',
   },
 ];

@@ -3,52 +3,52 @@ import { useLanguage } from '../context/LanguageContext';
 
 const PAGE_META = {
   home: {
-    enTitle: 'Tamilaga Vettri Kazhagam (TVK) | Equality for All by Birth',
-    taTitle: 'தமிழக வெற்றிக் கழகம் (TVK) | பிறப்பொக்கும் எல்லா உயிர்க்கும்',
+    enTitle: 'TVK Community & Poster Hub | Equality, Education & Public Welfare',
+    taTitle: 'தமிழக வெற்றிக் கழகம் (TVK) சமூகத் தளம் | பிறப்பொக்கும் எல்லா உயிர்க்கும்',
     enDesc:
-      'Tamilaga Vettri Kazhagam (TVK) — Standing with the people of Tamil Nadu for social justice, quality education, and clean governance.',
+      'Independent TVK community showcase and poster hub powered by RabbitQR — sharing bilingual posters, public-welfare ideas, and Tamil Nadu development stories.',
     taDesc:
-      'தமிழக வெற்றிக் கழகம் (TVK) — பிறப்பொக்கும் எல்லா உயிர்க்கும் என்ற அடிப்படையில் சமூக நீதி, கல்வி மற்றும் மக்கள் நலனுக்கான இயக்கம்.',
+      'RabbitQR வழங்கும் சுயாதீன சமூக மற்றும் போஸ்டர் தளம் — பிறப்பொக்கும் எல்லா உயிர்க்கும் என்ற அடிப்படையில் கல்வி, சமத்துவம் மற்றும் மக்கள் நலப் பதிவுகள்.',
   },
   about: {
-    enTitle: 'About TVK | Tamilaga Vettri Kazhagam',
-    taTitle: 'கழகம் பற்றி | தமிழக வெற்றிக் கழகம்',
+    enTitle: 'About | TVK Community & Poster Hub',
+    taTitle: 'அறிமுகம் | தமிழக வெற்றிக் கழகம் சமூகத் தளம்',
     enDesc:
-      'Learn about the founding of Tamilaga Vettri Kazhagam, the meaning of the TVK flag, and the social reformers who guide our movement.',
+      'Explore the community journey, cultural symbolism of the red-and-yellow banner, and the Tamil Nadu social reformers who inspire public service.',
     taDesc:
-      'தமிழக வெற்றிக் கழகத்தின் தொடக்கம், வாகை மலர் கழகக் கொடியின் பொருள் மற்றும் நம் கொள்கை வழிகாட்டிகள்.',
+      'சமூக சேவைப் பயணம், வாகை மலர் கொடியின் பண்பாட்டுப் பொருள் மற்றும் தமிழ்நாட்டின் சமூக சீர்திருத்த வழிகாட்டிகள்.',
   },
   vision: {
-    enTitle: 'Blogs | Tamilaga Vettri Kazhagam (TVK)',
-    taTitle: 'கட்டுரைகள் & கொள்கைகள் | தமிழக வெற்றிக் கழகம்',
+    enTitle: 'Blogs & Vision | TVK Community & Poster Hub',
+    taTitle: 'கட்டுரைகள் & தொலைநோக்கு | தமிழக வெற்றிக் கழகம் சமூகத் தளம்',
     enDesc:
-      'In-depth blogs, manifesto chapters, guiding leaders, and 38-district vision from Tamilaga Vettri Kazhagam (TVK).',
+      'Original bilingual essays, civic development notes, guiding reformers, and 38-district progress ideas across Tamil Nadu.',
     taDesc:
-      'தமிழக வெற்றிக் கழகத்தின் விரிவான கட்டுரைகள், கொள்கை அறிக்கை, வழிகாட்டிகள் மற்றும் 38 மாவட்ட வளர்ச்சித் திட்டம்.',
+      'தமிழ்நாட்டின் 38 மாவட்ட வளர்ச்சி, கல்வி, சுகாதாரம் மற்றும் சமூக நலன் குறித்த விரிவான இருமொழி கட்டுரைகள்.',
   },
   blog: {
-    enTitle: 'News & Articles | Tamilaga Vettri Kazhagam (TVK)',
-    taTitle: 'செய்திகள் & கட்டுரைகள் | தமிழக வெற்றிக் கழகம்',
+    enTitle: 'News & Articles | TVK Community & Poster Hub',
+    taTitle: 'செய்திகள் & கட்டுரைகள் | தமிழக வெற்றிக் கழகம் சமூகத் தளம்',
     enDesc:
-      'Updates, articles, and public welfare notes from Tamilaga Vettri Kazhagam across Tamil Nadu.',
+      'Community updates, articles, and public-welfare stories from across Tamil Nadu.',
     taDesc:
-      'தமிழக வெற்றிக் கழகத்தின் அறிவிப்புகள், கட்டுரைகள் மற்றும் மக்கள் நலப் பணிகள்.',
+      'தமிழ்நாடு முழுவதும் உள்ள கல்வி, சமூக நலன் மற்றும் மக்கள் முன்னேற்றக் கட்டுரைகள்.',
   },
   gallery: {
-    enTitle: 'Photo Gallery | Tamilaga Vettri Kazhagam (TVK)',
-    taTitle: 'புகைப்படத் தொகுப்பு | தமிழக வெற்றிக் கழகம்',
+    enTitle: 'Photo & Poster Gallery | TVK Community & Poster Hub',
+    taTitle: 'புகைப்பட & போஸ்டர் தொகுப்பு | தமிழக வெற்றிக் கழகம் சமூகத் தளம்',
     enDesc:
-      'Campaign posters, conference visuals, and movement photographs of Tamilaga Vettri Kazhagam.',
+      'Creative posters, community moments, and celebration visuals available to view and download via the TVK Poster App.',
     taDesc:
-      'தமிழக வெற்றிக் கழகத்தின் மாநாட்டுப் படங்கள், போஸ்டர்கள் மற்றும் மக்கள் சந்திப்புத் தொகுப்பு.',
+      'சமூக நிகழ்வுப் படங்கள் மற்றும் கிரியேட்டிவ் போஸ்டர்களைக் காணவும் பதிவிறக்கவும் தொகுப்பு.',
   },
   contact: {
-    enTitle: 'Contact | Tamilaga Vettri Kazhagam (TVK)',
-    taTitle: 'தொடர்பு கொள்ள | தமிழக வெற்றிக் கழகம்',
+    enTitle: 'Contact RabbitQR | TVK Community & Poster Hub',
+    taTitle: 'தொடர்பு கொள்ள | RabbitQR போஸ்டர் தளம்',
     enDesc:
-      'Connect with Tamilaga Vettri Kazhagam offices, district outreach coordinators, and official communication channels.',
+      'Reach the RabbitQR team in Coimbatore for TVK Poster App support, creative poster requests, and general inquiries.',
     taDesc:
-      'தமிழக வெற்றிக் கழக தலைமை அலுவலகம் மற்றும் அதிகாரப்பூர்வ தொடர்பு விவரங்கள்.',
+      'TVK Poster App உதவி மற்றும் பொதுத் தொடர்புகளுக்கு கோயம்புத்தூர் RabbitQR குழுவைத் தொடர்பு கொள்ளுங்கள்.',
   },
 };
 

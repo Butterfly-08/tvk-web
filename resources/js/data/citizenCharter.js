@@ -99,12 +99,12 @@ export const MOVEMENT_WINGS = [
     descriptionTa:
       'திருவள்ளூர் முதல் கன்னியாகுமரி வரையிலான கடலோரக் கிராமங்களில் மீனவர்களின் கடல் பாதுகாப்பு, நவீன குளிர்பதன வசதிகள், புயல் முன்னெச்சரிக்கை மற்றும் கல்விக்காகக் குரல் கொடுத்தல்.',
     activitiesEn: [
-      'Legal and family support during sea-detention and boat-loss crises',
+      'Marine weather-alert awareness, vessel safety gear, and family welfare coordination',
       'Coastal sanitation, drinking water, and cyclone-shelter coordination',
       'Higher-education guidance for students from fishing villages',
     ],
     activitiesTa: [
-      'கடல் கைது மற்றும் படகு இழப்பு நேரங்களில் மீனவக் குடும்பங்களுக்குச் சட்ட-நல உதவி',
+      'கடல் வானிலை எச்சரிக்கை, படகு பாதுகாப்புக் கருவிகள் மற்றும் மீனவக் குடும்ப நல ஒருங்கிணைப்பு',
       'கடலோரக் குடிநீர், சுகாதாரம் மற்றும் புயல் பாதுகாப்பு மைய ஒருங்கிணைப்பு',
       'மீனவக் கிராம மாணவர்களுக்கான உயர்கல்வி மற்றும் கடல்சார் பணி வழிகாட்டுதல்',
     ],
@@ -182,23 +182,23 @@ export const CONFERENCE_DECLARATIONS = [
   },
   {
     no: '02',
-    en: 'Reject divisive caste and communal politics while defending secular harmony across Tamil Nadu.',
-    ta: 'சாதி மற்றும் மதப் பிரிவினை அரசியலை நிராகரித்து, தமிழ்நாட்டின் மதச்சார்பற்ற ஒற்றுமையைக் காத்தல்.',
+    en: 'Promote inclusive social harmony, mutual respect, and unity across every community in Tamil Nadu.',
+    ta: 'தமிழ்நாட்டின் அனைத்து மக்களிடையேயும் ஒற்றுமை, பரஸ்பர மரியாதை மற்றும் சமூக நல்லிணக்கத்தை வளர்த்தல்.',
   },
   {
     no: '03',
-    en: 'Make government schools and hospitals modern, free, and dependable so working families stay debt-free.',
-    ta: 'அரசுப் பள்ளிகளையும் மருத்துவமனைகளையும் நவீனமாகவும் நம்பகமானதாகவும் உயர்த்தி குடும்பங்களைக் கடன் சுமையிலிருந்து காத்தல்.',
+    en: 'Make government schools and hospitals modern, accessible, and dependable so working families thrive.',
+    ta: 'அரசுப் பள்ளிகளையும் மருத்துவமனைகளையும் நவீனமாகவும் நம்பகமானதாகவும் உயர்த்தி குடும்பங்களின் நலனைக் காத்தல்.',
   },
   {
     no: '04',
-    en: 'Deliver corruption-free, time-bound digital governance with open public verification of every rupee spent.',
-    ta: 'ஊழலற்ற, காலவரையறைக்குட்பட்ட டிஜிட்டல் நிர்வாகத்தையும், பொது நிதிச் செலவுகளில் முழு வெளிப்படைத்தன்மையையும் உறுதி செய்தல்.',
+    en: 'Encourage transparent, time-bound digital public services with open civic portals for every community.',
+    ta: 'வெளிப்படையான, காலவரையறைக்குட்பட்ட டிஜிட்டல் பொதுச் சேவைகளையும் திறந்த தகவல் தளங்களையும் ஊக்குவித்தல்.',
   },
   {
     no: '05',
-    en: 'Protect Tamil Nadu’s lakes, rivers, Western Ghats, and coastlines alongside fair prices for farmers and fishermen.',
-    ta: 'ஏரிகள், ஆறுகள், மலைக்காடுகள் மற்றும் கடற்கரையைப் பாதுகாத்து விவசாயிகளுக்கும் மீனவர்களுக்கும் நியாயமான வாழ்வாதாரம் உறுதி செய்தல்.',
+    en: 'Protect Tamil Nadu’s lakes, rivers, Western Ghats, and coastlines alongside fair livelihoods for farmers and coastal families.',
+    ta: 'ஏரிகள், ஆறுகள், மலைக்காடுகள் மற்றும் கடற்கரையைப் பாதுகாத்து விவசாயிகளுக்கும் கடலோர மக்களுக்கும் நிலையான வாழ்வாதாரம் உறுதி செய்தல்.',
   },
   {
     no: '06',
@@ -207,13 +207,13 @@ export const CONFERENCE_DECLARATIONS = [
   },
   {
     no: '07',
-    en: 'Guarantee safe streets, fast-track justice, and financial independence for every woman in Tamil Nadu.',
-    ta: 'தமிழ்நாட்டின் ஒவ்வொரு பெண்ணிற்கும் பாதுகாப்பான பொதுவெளி, விரைவு நீதி மற்றும் பொருளாதார தன்னிறைவை உறுதி செய்தல்.',
+    en: 'Support safe, well-lit public spaces, dependable transit, and financial independence for women across Tamil Nadu.',
+    ta: 'தமிழ்நாட்டின் பெண்களுக்குப் பாதுகாப்பான பொதுவெளி, நம்பகமான போக்குவரத்து மற்றும் பொருளாதார தன்னிறைவை ஆதரித்தல்.',
   },
   {
     no: '08',
-    en: 'Build a drug-free Tamil Nadu through strict enforcement against narcotic networks and vibrant village sports.',
-    ta: 'போதைப்பொருள் வலைப்பின்னலை முற்றிலும் ஒழித்து, கிராம விளையாட்டு மற்றும் மறுவாழ்வு மூலம் போதையற்ற தமிழ்நாட்டை உருவாக்குதல்.',
+    en: 'Encourage healthy, substance-free youth communities through awareness programs, counselling, and village sports.',
+    ta: 'விழிப்புணர்வு, ஆலோசனை மையங்கள் மற்றும் கிராம விளையாட்டுகள் மூலம் ஆரோக்கியமான இளைய தலைமுறையை உருவாக்குதல்.',
   },
   {
     no: '09',
